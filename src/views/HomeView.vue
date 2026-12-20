@@ -58,7 +58,7 @@ async function reveal() {
 
       <section v-if="screen === 'start'" class="cover">
         <div class="seal" aria-hidden="true"><span>♡</span></div>
-        <p class="eyebrow">Para mi mejor amiga</p>
+        <p class="eyebrow">Para mi mejor amiga, Ale</p>
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
         <p class="intro">¿Cuánto te acuerdas de nuestras aventuras? Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
@@ -67,34 +67,36 @@ async function reveal() {
         </button>
       </section>
 
-      <section v-else-if="screen === 'question'" class="paper question-paper" :key="'question-' + index">
-        <div class="paper-mark" aria-hidden="true">✧</div>
-        <h1 ref="heading" class="question-title" tabindex="-1">{{ question.text }}</h1>
-        <div class="options">
-          <button
-            v-for="(option, optionIndex) in question.options"
-            :key="option"
-            class="option"
-            :class="{
-              correct: selected !== null && optionIndex === question.correct,
-              missed: selected === optionIndex && optionIndex !== question.correct,
-            }"
-            :disabled="selected !== null"
-            type="button"
-            @click="answer(optionIndex)"
-          >
-            <span class="option-letter" aria-hidden="true">{{ String.fromCharCode(65 + optionIndex) }}</span>
-            <span>{{ option }}</span>
-          </button>
-        </div>
-        <div v-if="selected !== null" class="answer">
-          <p id="answer-note" class="feedback">
-            <strong>{{ selected === question.correct ? '¡Acertaste!' : 'La respuesta era «' + question.options[question.correct] + '».' }}</strong>
-            {{ question.note }}
-          </p>
-          <button ref="nextButton" class="primary" type="button" aria-describedby="answer-note" @click="advance">
-            {{ lastQuestion ? 'Ir a la sorpresa' : 'Siguiente pregunta' }} <span aria-hidden="true">→</span>
-          </button>
+      <section v-else-if="screen === 'question'" class="question-sheet" :key="'question-' + index">
+        <div class="question-arch" aria-hidden="true"><span>♡</span></div>
+        <div class="paper question-paper">
+          <h1 ref="heading" class="question-title" tabindex="-1">{{ question.text }}</h1>
+          <div class="options">
+            <button
+              v-for="(option, optionIndex) in question.options"
+              :key="option"
+              class="option"
+              :class="{
+                correct: selected !== null && optionIndex === question.correct,
+                missed: selected === optionIndex && optionIndex !== question.correct,
+              }"
+              :disabled="selected !== null"
+              type="button"
+              @click="answer(optionIndex)"
+            >
+              <span class="option-letter" aria-hidden="true">{{ String.fromCharCode(65 + optionIndex) }}</span>
+              <span>{{ option }}</span>
+            </button>
+          </div>
+          <div v-if="selected !== null" class="answer">
+            <p id="answer-note" class="feedback">
+              <strong>{{ selected === question.correct ? '¡Acertaste!' : 'La respuesta era «' + question.options[question.correct] + '».' }}</strong>
+              {{ question.note }}
+            </p>
+            <button ref="nextButton" class="primary" type="button" aria-describedby="answer-note" @click="advance">
+              {{ lastQuestion ? 'Ir a la sorpresa' : 'Siguiente pregunta' }} <span aria-hidden="true">→</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -110,9 +112,11 @@ async function reveal() {
 
       <section v-else class="paper letter">
         <div class="seal letter-seal" aria-hidden="true"><span>♡</span></div>
-        <h1 ref="heading" tabindex="-1">Para ti, <em>amiga.</em></h1>
+        <h1 ref="heading" tabindex="-1">Para ti, <em>Ale.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
-        <p class="dedication">{{ dedication }}</p>
+        <div class="dedication">
+          <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
+        </div>
         <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
         <button class="primary" type="button" @click="start">
           Volver a jugar <span aria-hidden="true">↻</span>

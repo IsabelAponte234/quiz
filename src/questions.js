@@ -1,36 +1,45 @@
-// Cambia estas preguntas de ejemplo por sus recuerdos. correct indica la posición
-// de la respuesta correcta y empieza en 0.
+// correct es el índice de la respuesta correcta y empieza en 0.
 export const questions = [
   {
-    text: '¿Cuál es el mejor plan para ponernos al día?',
-    options: ['Un café que termina durando horas', 'Un mensaje de diez segundos', 'Un paseo en silencio'],
-    correct: 0,
-    note: 'Hay conversaciones que merecen una segunda taza.',
-  },
-  {
-    text: '¿Qué suele pasar cuando una dice «te cuento rápido»?',
-    options: ['Dura exactamente un minuto', 'Termina en una historia con cinco capítulos', 'Se queda sin contarlo'],
+    text: '¿En qué año empezó nuestra amistad?',
+    options: ['En 2020, en plena pandemia', 'En 2022, de vuelta al colegio', 'En 2024, ya en la universidad'],
     correct: 1,
-    note: 'Cada detalle importa. Y siempre hay un detalle más.',
+    note: 'Fue en cuarto de secundaria, cuando volvimos al cole después de la pandemia.',
   },
   {
-    text: '¿Cuál sería el nombre de nuestra serie?',
-    options: ['Todo bajo control', 'Silencio, por favor', 'El chisme tiene contexto'],
+    text: '¿Cuál era nuestro plan para después del cole?',
+    options: ['Abrir una cafetería en la plaza', 'Estudiar en ciudades distintas', 'Estudiar en Huacho y vivir juntas'],
     correct: 2,
-    note: 'Con episodios extra para las conversaciones que se nos quedan pendientes.',
+    note: 'En secundaria ya teníamos el plan completito. Huacho, las dos estudiando y compartiendo casa.',
   },
   {
-    text: '¿Qué hace especial un día cualquiera juntas?',
-    options: ['Que siempre tenemos un plan perfecto', 'Que encontramos de qué reírnos', 'Que siempre llegamos temprano'],
-    correct: 1,
-    note: 'A veces lo que más recordamos ni siquiera estaba en el plan.',
-  },
-  {
-    text: 'Si pudiera pedir algo para nosotras, ¿qué pediría?',
-    options: ['Más recuerdos juntas', 'Menos conversaciones', 'Que se nos acaben las historias'],
+    text: 'Si por fin tenemos una tarde libre, ¿cuál es nuestro plan?',
+    options: ['Ir a la plaza, intercambiar regalitos y ponernos al día', 'Quedarnos en casa viendo una serie', 'Salir a correr antes de que amanezca'],
     correct: 0,
-    note: 'Todavía nos quedan muchas historias por vivir.',
+    note: 'Una vuelta por la plaza y un ratito para ponernos al día que nunca dura solo un ratito.',
+  },
+  {
+    text: '¿Qué nunca falta cuando nos ponemos al día?',
+    options: ['Un resumen de dos palabras', 'El chisme con todo el contexto', 'Un silencio de media hora'],
+    correct: 1,
+    note: 'Obvio que el chisme tiene que venir con contexto, Ale. Si no, ¿cómo voy a entender? JAJA.',
+  },
+  {
+    text: '¿Más o menos cuántas veces al año logramos vernos ahora?',
+    options: ['Una vez al mes', 'Todos los fines de semana', 'Unas dos veces al año'],
+    correct: 2,
+    note: 'Son poquitas, pero cuando nos vemos nos ponemos al día como si recién hubiera sido ayer.',
+  },
+  {
+    text: '¿Qué prometíamos hacer cuando nos jubiláramos?',
+    options: ['Vivir juntas, ya de viejitas', 'Aprender a surfear', 'Mudarnos cada una a un país distinto'],
+    correct: 0,
+    note: 'La versión de viejitas de nuestro plan del colegio. Y de ley todavía vamos a tener chisme.',
   },
 ]
 
-export const dedication = 'Gracias por escucharme, por hacerme reír y por estar en tantos momentos que guardo con cariño. Qué suerte tenerte de mejor amiga. ♡'
+export const dedication = [
+  'A veces pienso en nosotras en cuarto de secundaria, recién de vuelta al cole en 2022, planeando estudiar en Huacho y vivir juntas como si ya tuviéramos hasta la casa elegida.',
+  'Ahora ya estoy en tercero de la uni, cada una anda con lo suyo y con suerte nos vemos dos veces al año. Igual, cada vez que salimos a la plaza, nos damos un regalito o me dices «te tengo un chisme», siento que podemos retomar la conversación donde la dejamos.',
+  'Gracias por seguir siendo mi mejor amiga, Ale. Te quiero un montón. Y el plan de jubilarnos y vivir juntas todavía sigue en pie, ¿ah? ♡',
+]
