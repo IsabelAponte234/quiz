@@ -8,10 +8,14 @@ const selected = ref(null)
 const score = ref(0)
 const heading = ref(null)
 const nextButton = ref(null)
+const enteredCode = ref('')
+const codeError = ref(false)
 const question = computed(() => questions[index.value])
 const lastQuestion = computed(() => index.value === questions.length - 1)
 
 async function start() {
+  enteredCode.value = ''
+  codeError.value = false
   index.value = 0
   score.value = 0
   selected.value = null
@@ -41,6 +45,12 @@ async function advance() {
 }
 
 async function reveal() {
+  if (!/^0?2\s*\/\s*0?2$/.test(enteredCode.value.trim())) {
+    codeError.value = true
+    return
+  }
+
+  enteredCode.value = ''
   screen.value = 'result'
   await nextTick()
   heading.value.focus()
@@ -104,9 +114,23 @@ async function reveal() {
         <h1 ref="heading" tabindex="-1">Una última<br /><em>sorpresa.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
         <p class="intro">Hay algo que quería decirte después de recordar todas estas historias.</p>
-        <button class="primary" type="button" @click="reveal">
-          Abrir mi carta <span aria-hidden="true">✧</span>
-        </button>
+        <form class="letter-lock" @submit.prevent="reveal">
+          <label for="letter-code">Clave de la carta</label>
+          <p id="code-hint">La fecha de tu cumpleaños</p>
+          <input
+            id="letter-code"
+            v-model="enteredCode"
+            type="text"
+            autocomplete="off"
+            :aria-describedby="codeError ? 'code-hint code-error' : 'code-hint'"
+            :aria-invalid="codeError"
+            @input="codeError = false"
+          />
+          <p v-if="codeError" id="code-error" role="alert">Esa clave no coincide. Inténtalo otra vez.</p>
+          <button class="primary" type="submit">
+            Abrir mi carta <span aria-hidden="true">✧</span>
+          </button>
+        </form>
       </section>
 
       <section v-else class="paper letter">

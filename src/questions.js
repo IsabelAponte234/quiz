@@ -45,7 +45,7 @@ export const questions = [
 ]
 
 export const dedication = [
-  'A veces pienso en nosotras en cuarto de secundaria, recién de vuelta al cole en 2022, planeando estudiar en Huacho y vivir juntas como si ya tuviéramos hasta la casa elegida.',
-  'Ahora ya estoy en tercero de la uni, cada una anda con lo suyo y con suerte nos vemos dos veces al año. Igual, cada vez que salimos a la plaza, nos damos un regalito o me dices «te tengo un chisme», siento que podemos retomar la conversación donde la dejamos.',
-  'Gracias por seguir siendo mi mejor amiga, Ale. Te quiero un montón. Y el plan de jubilarnos y vivir juntas todavía sigue en pie, ¿ah? ♡',
+  'Hola, Alexandra. Espero que te haya gustado. Sabes que te quiero mucho y que cada año, cuando nos encontramos, me siento muy feliz. Aunque nos veamos pocas veces, siento que el tiempo no pasa por nosotras.',
+  'Sé que muchas veces no contesto ni hablo mucho, pero mi cariño por ti es muy especial. Mi mejor amiga, ¿quién diría que ya vamos por los cinco años de conocernos? Y sigo sintiendo el mismo cariño por ti, mi pequeña Ale.',
+  'Espero que sigamos pasándola bien cada vez que nos encontremos. Eres muy especial para mí, mi querida amiga. Te quiero mucho. ♡',
 ]

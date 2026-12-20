@@ -363,6 +363,34 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #ad752e, #ffe4a
 }
 
 .reveal h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+
+.letter-lock {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(100%, 330px);
+}
+
+.letter-lock label { font-size: 1.15rem; font-weight: 700; }
+.letter-lock p { font-family: var(--letter-font); font-size: 1.2rem; font-style: italic; }
+
+.letter-lock input {
+  width: min(100%, 185px);
+  min-height: 50px;
+  padding: 9px 14px;
+  border: 1px solid #e2bd74;
+  border-radius: 4px;
+  color: #f8e3a9;
+  background: #0a1915;
+  font: 1.2rem / 1.25 system-ui, sans-serif;
+  text-align: center;
+}
+
+.letter-lock input:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+.letter-lock input[aria-invalid='true'] { border-color: #ffc2ae; }
+.letter-lock [role='alert'] { color: #ffd1bc; }
+.letter-lock .primary { margin-top: 4px; }
+
 .letter { display: grid; justify-items: center; gap: 20px; padding-block: clamp(38px, 6vw, 70px); }
 .letter h1 { color: #623e16; font-size: clamp(2.7rem, 7vw, 5rem); }
 .letter h1 em { color: #8b561f; }
