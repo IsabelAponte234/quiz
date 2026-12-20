@@ -69,7 +69,7 @@ async function reveal() {
 
       <section v-else-if="screen === 'question'" class="question-sheet" :data-color="question.color" :key="'question-' + index">
         <div class="question-arch" aria-hidden="true"><span>♡</span></div>
-        <div class="paper question-paper">
+        <div class="question-paper">
           <h1 ref="heading" class="question-title" tabindex="-1">{{ question.text }}</h1>
           <div class="options">
             <button
@@ -84,8 +84,7 @@ async function reveal() {
               type="button"
               @click="answer(optionIndex)"
             >
-              <span class="option-letter" aria-hidden="true">{{ String.fromCharCode(65 + optionIndex) }}</span>
-              <span>{{ option }}</span>
+              {{ option }}
             </button>
           </div>
           <div v-if="selected !== null" class="answer">
