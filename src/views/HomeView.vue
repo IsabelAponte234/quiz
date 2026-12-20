@@ -45,7 +45,7 @@ async function advance() {
 }
 
 async function reveal() {
-  if (!/^0?2\s*\/\s*0?2$/.test(enteredCode.value.trim())) {
+  if (!/^0?2\s*\/\s*0?2\s*\/\s*2007$/.test(enteredCode.value.trim())) {
     codeError.value = true
     return
   }
