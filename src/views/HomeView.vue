@@ -67,7 +67,7 @@ async function reveal() {
         </button>
       </section>
 
-      <section v-else-if="screen === 'question'" class="question-sheet" :key="'question-' + index">
+      <section v-else-if="screen === 'question'" class="question-sheet" :data-color="question.color" :key="'question-' + index">
         <div class="question-arch" aria-hidden="true"><span>♡</span></div>
         <div class="paper question-paper">
           <h1 ref="heading" class="question-title" tabindex="-1">{{ question.text }}</h1>
