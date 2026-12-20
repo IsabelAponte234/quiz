@@ -31,7 +31,7 @@ async function answer(optionIndex) {
 
 async function advance() {
   if (lastQuestion.value) {
-    screen.value = 'result'
+    screen.value = 'reveal'
   } else {
     index.value++
     selected.value = null
@@ -39,36 +39,36 @@ async function advance() {
   await nextTick()
   heading.value.focus()
 }
+
+async function reveal() {
+  screen.value = 'result'
+  await nextTick()
+  heading.value.focus()
+}
 </script>
 
 <template>
   <main class="page">
-    <section class="quiz" aria-label="Quiz de amistad">
-      <header class="quiz-header">
-        <span class="brand"><span aria-hidden="true">♡</span> Para mi mejor amiga</span>
-        <span v-if="screen === 'question'" class="count">{{ index + 1 }} / {{ questions.length }}</span>
-        <span v-else class="header-star" aria-hidden="true">✦</span>
+    <div class="scene-frame" aria-hidden="true"></div>
+    <section class="quiz" aria-label="Quiz de amistad" :data-screen="screen">
+      <header v-if="screen === 'question'" class="progress-area">
+        <p class="question-count">Pregunta {{ index + 1 }} de {{ questions.length }}</p>
+        <progress :value="index + 1" :max="questions.length" aria-label="Progreso del quiz"></progress>
       </header>
 
       <section v-if="screen === 'start'" class="cover">
-        <div class="cover-copy">
-          <h1>Un quiz sobre <em>nosotras.</em></h1>
-          <p>¿Cuánto te acuerdas de nuestras aventuras? Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
-          <button class="primary" type="button" @click="start">
-            Empezar el quiz <span aria-hidden="true">→</span>
-          </button>
-        </div>
-        <div class="postcard" aria-hidden="true">
-          <div class="stamp">
-            <span class="stamp-star star-top">✧</span>
-            <span class="stamp-heart">♡</span>
-            <span class="stamp-star star-bottom">✦</span>
-          </div>
-        </div>
+        <div class="seal" aria-hidden="true"><span>♡</span></div>
+        <p class="eyebrow">Para mi mejor amiga</p>
+        <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
+        <div class="ornament" aria-hidden="true">◆</div>
+        <p class="intro">¿Cuánto te acuerdas de nuestras aventuras? Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
+        <button class="primary" type="button" @click="start">
+          Empezar el quiz <span aria-hidden="true">→</span>
+        </button>
       </section>
 
-      <section v-else-if="screen === 'question'" class="inner">
-        <progress :value="index + 1" :max="questions.length" aria-label="Progreso del quiz"></progress>
+      <section v-else-if="screen === 'question'" class="paper question-paper" :key="'question-' + index">
+        <div class="paper-mark" aria-hidden="true">✧</div>
         <h1 ref="heading" class="question-title" tabindex="-1">{{ question.text }}</h1>
         <div class="options">
           <button
@@ -84,7 +84,7 @@ async function advance() {
             @click="answer(optionIndex)"
           >
             <span class="option-letter" aria-hidden="true">{{ String.fromCharCode(65 + optionIndex) }}</span>
-            {{ option }}
+            <span>{{ option }}</span>
           </button>
         </div>
         <div v-if="selected !== null" class="answer">
@@ -93,17 +93,30 @@ async function advance() {
             {{ question.note }}
           </p>
           <button ref="nextButton" class="primary" type="button" aria-describedby="answer-note" @click="advance">
-            {{ lastQuestion ? 'Ver mi sorpresa' : 'Siguiente pregunta' }} <span aria-hidden="true">→</span>
+            {{ lastQuestion ? 'Ir a la sorpresa' : 'Siguiente pregunta' }} <span aria-hidden="true">→</span>
           </button>
         </div>
       </section>
 
-      <section v-else class="inner result">
-        <span class="result-heart" aria-hidden="true">♡</span>
+      <section v-else-if="screen === 'reveal'" class="cover reveal">
+        <div class="seal" aria-hidden="true"><span>♡</span></div>
+        <h1 ref="heading" tabindex="-1">Una última<br /><em>sorpresa.</em></h1>
+        <div class="ornament" aria-hidden="true">◆</div>
+        <p class="intro">Hay algo que quería decirte después de recordar todas estas historias.</p>
+        <button class="primary" type="button" @click="reveal">
+          Abrir mi carta <span aria-hidden="true">✧</span>
+        </button>
+      </section>
+
+      <section v-else class="paper letter">
+        <div class="seal letter-seal" aria-hidden="true"><span>♡</span></div>
         <h1 ref="heading" tabindex="-1">Para ti, <em>amiga.</em></h1>
-        <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
+        <div class="ornament" aria-hidden="true">◆</div>
         <p class="dedication">{{ dedication }}</p>
-        <button class="primary" type="button" @click="start">Volver a jugar <span aria-hidden="true">↻</span></button>
+        <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
+        <button class="primary" type="button" @click="start">
+          Volver a jugar <span aria-hidden="true">↻</span>
+        </button>
       </section>
     </section>
   </main>
