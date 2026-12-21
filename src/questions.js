@@ -38,7 +38,7 @@ export const questions = [
   {
     color: 'petroleo',
     text: '¿Qué prometíamos hacer cuando nos jubiláramos?',
-    options: ['Vivir juntas, ya de viejitas', 'Aprender a surfear', 'Mudarnos cada una a un país distinto'],
+    options: ['Vivir juntas, ya de viejitas', 'Abrir una cafetería entre las dos', 'Viajar juntas por todo el Perú'],
     correct: 0,
     note: 'La versión de viejitas de nuestro plan del colegio. Y de ley todavía vamos a tener chisme.',
   },
