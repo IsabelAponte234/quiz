@@ -1,5 +1,5 @@
 <script setup>
-import { computed, nextTick, ref } from 'vue'
+import { computed, nextTick, onBeforeUnmount, ref } from 'vue'
 import { dedication, questions } from '../questions'
 
 const screen = ref('start')
@@ -8,12 +8,40 @@ const selected = ref(null)
 const score = ref(0)
 const heading = ref(null)
 const nextButton = ref(null)
+const letterContent = ref(null)
 const enteredCode = ref('')
 const codeError = ref(false)
 const question = computed(() => questions[index.value])
 const lastQuestion = computed(() => index.value === questions.length - 1)
 
+let letterObserver
+
+function stopLetterObserver() {
+  letterObserver?.disconnect()
+  letterObserver = undefined
+}
+
+onBeforeUnmount(stopLetterObserver)
+
+function showParagraphsOnScroll() {
+  if (typeof IntersectionObserver === 'undefined') return
+
+  letterObserver = new IntersectionObserver((entries, observer) => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue
+      target.classList.remove('letter-paragraph-pending')
+      observer.unobserve(target)
+    }
+  }, { threshold: 0.12 })
+
+  for (const paragraph of letterContent.value.querySelectorAll('p')) {
+    paragraph.classList.add('letter-paragraph-pending')
+    letterObserver.observe(paragraph)
+  }
+}
+
 async function start() {
+  stopLetterObserver()
   enteredCode.value = ''
   codeError.value = false
   index.value = 0
@@ -53,7 +81,8 @@ async function reveal() {
   enteredCode.value = ''
   screen.value = 'result'
   await nextTick()
-  heading.value.focus()
+  heading.value.focus({ preventScroll: true })
+  showParagraphsOnScroll()
 }
 </script>
 
@@ -109,12 +138,19 @@ async function reveal() {
         </div>
       </section>
 
-      <section v-else-if="screen === 'reveal'" class="cover reveal">
-        <div class="seal" aria-hidden="true"><span>♡</span></div>
-        <h1 ref="heading" tabindex="-1">Una última<br /><em>sorpresa.</em></h1>
-        <div class="ornament" aria-hidden="true">◆</div>
-        <p class="intro">Hay algo que quería decirte después de recordar todas estas historias.</p>
-        <form class="letter-lock" @submit.prevent="reveal">
+      <section v-else class="mail-scene" :class="{ 'mail-open': screen === 'result' }">
+        <div class="mail-envelope">
+          <div class="mail-back" aria-hidden="true"></div>
+          <div class="mail-insert" aria-hidden="true"><span>✧</span></div>
+          <div class="mail-front" aria-hidden="true"></div>
+          <div class="mail-flap" aria-hidden="true"></div>
+          <div class="mail-wax" aria-hidden="true">♡</div>
+          <h1 v-if="screen === 'reveal'" ref="heading" class="mail-address" tabindex="-1">
+            Para Alexandra
+          </h1>
+        </div>
+
+        <form v-if="screen === 'reveal'" class="letter-lock" @submit.prevent="reveal">
           <label for="letter-code">Clave de la carta</label>
           <p id="code-hint">La fecha de tu cumpleaños</p>
           <input
@@ -131,19 +167,18 @@ async function reveal() {
             Abrir mi carta <span aria-hidden="true">✧</span>
           </button>
         </form>
-      </section>
 
-      <section v-else class="paper letter">
-        <div class="seal letter-seal" aria-hidden="true"><span>♡</span></div>
-        <h1 ref="heading" tabindex="-1">Para ti, <em>Ale.</em></h1>
-        <div class="ornament" aria-hidden="true">◆</div>
-        <div class="dedication">
-          <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
-        </div>
-        <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
-        <button class="primary" type="button" @click="start">
-          Volver a jugar <span aria-hidden="true">↻</span>
-        </button>
+        <article v-else class="paper letter" aria-labelledby="letter-title">
+          <h1 id="letter-title" ref="heading" tabindex="-1">Hola, <em>Alexandra.</em></h1>
+          <div class="ornament" aria-hidden="true">◆</div>
+          <div ref="letterContent" class="dedication">
+            <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
+          </div>
+          <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
+          <button class="primary" type="button" @click="start">
+            Volver a jugar <span aria-hidden="true">↻</span>
+          </button>
+        </article>
       </section>
     </section>
   </main>

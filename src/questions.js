@@ -45,7 +45,7 @@ export const questions = [
 ]
 
 export const dedication = [
-  'Hola, Alexandra. Espero que te haya gustado. Sabes que te quiero mucho y que cada año, cuando nos encontramos, me siento muy feliz. Aunque nos veamos pocas veces, siento que el tiempo no pasa por nosotras.',
+  'Espero que te haya gustado. Sabes que te quiero mucho y que cada año, cuando nos encontramos, me siento muy feliz. Aunque nos veamos pocas veces, siento que el tiempo no pasa por nosotras.',
   'Sé que muchas veces no contesto ni hablo mucho, pero mi cariño por ti es muy especial. Mi mejor amiga, ¿quién diría que ya vamos por los cinco años de conocernos? Y sigo sintiendo el mismo cariño por ti, mi pequeña Ale.',
   'Espero que sigamos pasándola bien cada vez que nos encontremos. Eres muy especial para mí, mi querida amiga. Te quiero mucho. ♡',
 ]

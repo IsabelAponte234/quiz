@@ -363,20 +363,117 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .feedback { font-size: 1.2rem; line-height: 1.45; }
 .feedback strong { font-weight: 700; }
 
-.reveal {
-  padding: clamp(30px, 6vw, 64px) 20px;
-  border: 1px solid #eac09ca8;
-  background: radial-gradient(ellipse, #29123ce8, #190b2dbb);
-  box-shadow: 0 20px 75px #0007, inset 0 0 0 5px #dfa87d48;
+.quiz[data-screen='reveal'], .quiz[data-screen='result'] { align-self: start; }
+
+.mail-scene {
+  display: grid;
+  justify-items: center;
+  gap: clamp(22px, 4vw, 32px);
+  padding-top: clamp(72px, 10vw, 108px);
 }
 
-.reveal h1 { font-size: clamp(2.8rem, 7vw, 5.5rem); }
+.mail-envelope {
+  position: relative;
+  isolation: isolate;
+  width: min(100%, 535px);
+  aspect-ratio: 1.9;
+  perspective: 1000px;
+  filter: drop-shadow(0 16px 24px #130a2380);
+}
+
+.mail-back, .mail-front, .mail-flap {
+  position: absolute;
+  inset: 0;
+  border-radius: 9px;
+}
+
+.mail-back {
+  background: linear-gradient(145deg, #df9e82, #b9634d 62%, #974434);
+  box-shadow: inset 0 0 0 1px #f2baa880, inset 0 0 26px #8c3d3538;
+}
+
+.mail-insert {
+  position: absolute;
+  z-index: 2;
+  inset: 7% 8% 9%;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  padding: clamp(9px, 2vw, 19px);
+  border: 1px solid #d5b598;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #fffaf0, #f1ddc0);
+  color: #976349;
+  font-size: clamp(1.1rem, 3vw, 1.8rem);
+  opacity: 0;
+  box-shadow: 0 7px 20px #63333150;
+  transition: transform .65s .26s cubic-bezier(.2, .72, .22, 1), opacity .25s .2s;
+}
+
+.mail-front {
+  z-index: 3;
+  clip-path: polygon(0 8%, 50% 61%, 100% 8%, 100% 100%, 0 100%);
+  background:
+    linear-gradient(151deg, transparent 49%, #8e483d63 50%, transparent 51%) left bottom / 50% 72% no-repeat,
+    linear-gradient(209deg, transparent 49%, #8e483d63 50%, transparent 51%) right bottom / 50% 72% no-repeat,
+    linear-gradient(150deg, #cf846d, #a85242);
+  box-shadow: inset 0 0 0 1px #ffd6b666, inset 0 -12px 25px #77362826;
+}
+
+.mail-flap {
+  z-index: 4;
+  height: 64%;
+  transform-origin: top center;
+  clip-path: polygon(0 0, 100% 0, 100% 9%, 52% 98%, 48% 98%, 0 9%);
+  background: linear-gradient(160deg, #e4a184, #bd7056 70%, #97503e);
+  box-shadow: inset 0 0 0 1px #ffdbbe70;
+  transition: transform .56s .08s cubic-bezier(.45, .05, .32, 1), z-index 0s .31s;
+}
+
+.mail-wax {
+  position: absolute;
+  z-index: 5;
+  top: 60%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: clamp(43px, 8vw, 64px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border: 3px double #ffb5a484;
+  border-radius: 46% 53% 48% 51%;
+  background: radial-gradient(circle at 35% 25%, #b96059, #8f3a3a 72%);
+  box-shadow: 0 5px 11px #55292678, inset 0 0 0 2px #a7544d;
+  color: #ffd9c5;
+  font-size: clamp(1.55rem, 4vw, 2.25rem);
+  transition: transform .32s ease-in, opacity .22s .1s;
+}
+
+.mail-address {
+  position: absolute;
+  z-index: 5;
+  inset: auto 8% 9%;
+  color: #fff6e8;
+  font-family: var(--letter-font);
+  font-size: clamp(1.6rem, 5.3vw, 2.75rem);
+  font-style: italic;
+  letter-spacing: 0;
+  text-shadow: 0 1px 4px #683024;
+}
+
+.mail-open .mail-flap { z-index: 1; transform: rotateX(153deg); }
+.mail-open .mail-wax { transform: translate(-18%, 7%) rotate(17deg); opacity: 0; }
+.mail-open .mail-insert { transform: translateY(-50%); opacity: 1; }
 
 .letter-lock {
   display: grid;
   justify-items: center;
   gap: 12px;
-  width: min(100%, 330px);
+  width: min(100%, 350px);
+  padding: 23px 18px;
+  border: 1px solid #e6bc9573;
+  border-radius: 8px;
+  background: #21152bdf;
 }
 
 .letter-lock label { font-size: 1.15rem; font-weight: 700; }
@@ -399,11 +496,29 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .letter-lock [role='alert'] { color: #ffd9ce; }
 .letter-lock .primary { margin-top: 4px; }
 
-.letter { display: grid; justify-items: center; gap: 20px; padding-block: clamp(38px, 6vw, 70px); }
-.letter h1 { color: #563729; font-size: clamp(2.7rem, 7vw, 5rem); }
+.letter {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  width: min(100%, 626px);
+  margin-top: -14px;
+  padding-block: clamp(40px, 7vw, 74px);
+  animation: letter-arrive .55s .54s ease-out both;
+}
+.letter h1 {
+  color: #563729;
+  font-family: var(--letter-font);
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-style: italic;
+  letter-spacing: 0;
+  line-height: 1.08;
+}
 .letter h1 em { color: #955345; }
 .letter .ornament, .letter .score { color: #834d45; }
-.letter-seal { color: #834d45; background: #f7dfd9; box-shadow: 0 3px 16px #a65b473d; }
+.letter .dedication { text-align: left; }
+.letter .dedication p { transition: opacity .55s ease-out, transform .55s ease-out; }
+.letter-paragraph-pending { opacity: 0; transform: translateY(14px); }
 .letter .primary {
   border-color: #d2a180;
   background: linear-gradient(135deg, #fae6da, #e6b698);
@@ -411,6 +526,11 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   box-shadow: 0 4px 14px #784b322a;
 }
 .letter button:focus-visible { outline-color: #834d45; }
+
+@keyframes letter-arrive {
+  from { opacity: 0; transform: translateY(52px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 @keyframes enter {
   from { opacity: 0; transform: translateY(10px); }
@@ -427,6 +547,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cover, .paper, .question-sheet { animation: none; }
-  .primary, .option { transition: none; }
+  .cover, .paper, .question-sheet, .letter { animation: none; }
+  .primary, .option, .mail-flap, .mail-wax, .mail-insert, .letter .dedication p { transition: none; }
+  .letter-paragraph-pending { opacity: 1; transform: none; }
 }
