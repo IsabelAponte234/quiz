@@ -17,7 +17,7 @@ export const questions = [
   {
     color: 'ocre',
     text: 'Si por fin tenemos una tarde libre, ¿cuál es nuestro plan?',
-    options: ['Ir a la plaza, intercambiar regalitos y ponernos al día', 'Quedarnos en casa viendo una serie', 'Salir a correr antes de que amanezca'],
+    options: ['Ir a la plaza, intercambiar regalitos y ponernos al día', 'Quedarnos en casa viendo una serie', 'Ir al cine y comer algo después'],
     correct: 0,
     note: 'Una vuelta por la plaza y un ratito para ponernos al día que nunca dura solo un ratito.',
   },
