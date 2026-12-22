@@ -437,37 +437,96 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 
+.mail-scene:not(.mail-open) .mail-back {
+  border: 2px solid #d2a970bc;
+  border-radius: 12px;
+  background:
+    linear-gradient(145deg, #805894e6, #4c2b64eb 66%, #3a2253),
+    var(--stationery-grain) center / cover;
+  background-blend-mode: normal;
+  box-shadow: inset 0 0 0 3px #3b234e9c, inset 0 0 25px #2c17396b;
+}
+
+.mail-scene:not(.mail-open) .mail-front {
+  --fold-shape: polygon(0 45%, 14% 57%, 50% 81%, 86% 57%, 100% 45%, 100% 100%, 0 100%);
+  background: #5c3c6b;
+}
+
+.mail-scene:not(.mail-open) .mail-front::before {
+  background:
+    linear-gradient(148deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) left bottom / 53% 100% no-repeat,
+    linear-gradient(212deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) right bottom / 53% 100% no-repeat,
+    linear-gradient(115deg, #795393d9, #563478ed),
+    var(--stationery-grain) center / cover;
+  box-shadow: inset 0 0 0 1px #dfb5818c, inset 0 -13px 23px #35214761;
+}
+
+.mail-scene:not(.mail-open) .mail-flap {
+  height: 49%;
+  clip-path: none;
+  border: 2px solid #dab17d;
+  border-radius: 11px 11px 52% 52% / 11px 11px 62% 62%;
+  background:
+    radial-gradient(ellipse at 48% 7%, #c89ec24d, transparent 72%),
+    linear-gradient(152deg, #9c70a1dc, #6a4488ed 74%, #5d3d78),
+    var(--stationery-grain) center / cover;
+  box-shadow: 0 7px 12px #2e173b6e, inset 0 0 0 3px #603f73b0;
+}
+
+.mail-scene:not(.mail-open) .mail-flap::before {
+  content: '';
+  position: absolute;
+  inset: 7px clamp(10px, 3.1vw, 23px) 8px;
+  border: 3px double #f0cc92a3;
+  border-radius: 5px 5px 52% 52% / 5px 5px 64% 64%;
+  box-shadow: 0 1px 2px #45255a8c;
+  pointer-events: none;
+}
+
 .mail-ornaments {
   position: absolute;
   z-index: 5;
-  inset: 30% 2.4% 4.5%;
-  border: 1px solid #f4c7ad70;
-  border-radius: 5px;
-  box-shadow: inset 0 0 0 5px #f4c7ad17;
-  color: #f5d6b7;
+  inset: var(--pocket-top) 0 0;
+  color: #ffe0a8;
   pointer-events: none;
 }
 
 .mail-ornaments span {
   position: absolute;
-  top: 7%;
-  font-size: clamp(1.08rem, 4vw, 1.65rem);
-  text-shadow: 0 1px 3px #673549;
+  top: 20%;
+  font-size: clamp(1.14rem, 4vw, 1.65rem);
+  text-shadow: 0 1px 3px #452158;
 }
-.mail-ornaments span:first-child { left: 6%; }
-.mail-ornaments span:last-child { right: 6%; }
+.mail-ornaments span:first-child { left: 14%; }
+.mail-ornaments span:last-child { right: 14%; }
 
 .mail-ornaments::before,
 .mail-ornaments::after {
   content: '';
   position: absolute;
-  bottom: 5%;
-  width: clamp(20px, 7vw, 42px);
-  aspect-ratio: 1;
-  border-bottom: 2px double #f4c7ad91;
+  background:
+    linear-gradient(90deg, #392154, #6c4290 16%, #8e60b4 32%, #624086 61%, #392154),
+    repeating-linear-gradient(0deg, #fff6f229 0 1px, transparent 1px 3px);
+  background-blend-mode: screen;
+  filter: drop-shadow(1px 3px 3px #351a4f8f);
 }
-.mail-ornaments::before { left: 3%; border-left: 2px double #f4c7ad91; border-radius: 0 0 0 65%; }
-.mail-ornaments::after { right: 3%; border-right: 2px double #f4c7ad91; border-radius: 0 0 65% 0; }
+
+.mail-ornaments::before {
+  inset: -1% auto -1%;
+  left: 50%;
+  width: clamp(42px, 12%, 76px);
+  transform: translateX(-50%);
+  border-inline: 2px double #c6a3d699;
+  border-radius: 4px 5px 4px 5px;
+}
+
+.mail-ornaments::after {
+  left: 29%;
+  top: 48%;
+  bottom: 7%;
+  width: 42%;
+  clip-path: polygon(37% 0, 58% 1%, 68% 24%, 97% 38%, 87% 44%, 92% 61%, 68% 51%, 54% 33%, 32% 64%, 24% 100%, 17% 83%, 5% 88%, 21% 58%, 35% 24%);
+}
 
 .mail-owl {
   position: absolute;
@@ -705,6 +764,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .answer { gap: 12px; margin-top: 17px; padding-top: 13px; }
   .answer .primary { width: 100%; }
 
+  .quiz[data-screen='reveal'] { align-self: center; }
   .mail-scene { gap: 12px; padding-top: 2px; }
   .mail-intro { gap: 7px; margin-bottom: 4px; }
   .mail-intro p { max-width: 27ch; }
@@ -716,7 +776,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   }
 
   .mail-flap { height: 60%; }
-  .mail-ornaments { inset: 4% 3% 5%; }
+  .mail-scene:not(.mail-open) .mail-flap { height: 67%; }
   .mail-lock { width: min(207px, 82%); }
   .mail-lock input { font-size: 16px; }
   .mail-hints { grid-area: 3 / 1; }
