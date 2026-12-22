@@ -143,7 +143,7 @@ async function reveal() {
 
       <section v-else class="mail-scene" :class="{ 'mail-open': screen === 'result' }">
         <h1 v-if="screen === 'reveal'" ref="heading" class="mail-intro" tabindex="-1">
-          ¡Felicidades por llegar al final! ¿Quieres abrir la carta que te dejé?
+          ¡Felicidades por llegar al final! ¿Quieres abrir <span class="mail-intro-ending">la carta que te dejé?</span>
         </h1>
 
         <div class="mail-envelope">

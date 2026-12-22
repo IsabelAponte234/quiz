@@ -681,8 +681,11 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .mail-intro, .mail-scene:not(.mail-open) .mail-envelope { width: min(100%, 500px); }
   .mail-intro {
     margin-bottom: 4px;
+    font-size: clamp(1rem, 4.6vw, 1.12rem);
     text-align: start;
+    text-wrap: wrap;
   }
+  .mail-intro-ending { display: block; }
   .mail-scene:not(.mail-open) .mail-bird { width: clamp(65px, 18vw, 97px); }
 
   .mail-open .mail-envelope {
