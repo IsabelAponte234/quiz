@@ -140,14 +140,15 @@ async function reveal() {
       </section>
 
       <section v-else class="mail-scene" :class="{ 'mail-open': screen === 'result' }">
+        <header v-if="screen === 'reveal'" class="mail-intro">
+          <h1 ref="heading" tabindex="-1">Para Alexandra</h1>
+          <p>¡Felicidades por llegar al final! ¿Quieres abrir la carta que te dejé?</p>
+        </header>
+
         <div class="mail-envelope">
           <div class="mail-back" aria-hidden="true"></div>
           <div class="mail-flap" aria-hidden="true"></div>
           <div class="mail-front" aria-hidden="true"></div>
-
-          <h1 v-if="screen === 'reveal'" ref="heading" class="mail-address" tabindex="-1">
-            Para Alexandra
-          </h1>
 
           <div class="mail-wax">
             <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">

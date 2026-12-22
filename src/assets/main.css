@@ -351,6 +351,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-envelope {
+  grid-area: 1 / 1;
   --pocket-top: 27%;
   --stationery-grain: url('./papel-envejecido.jpg');
   position: relative;
@@ -370,9 +371,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-back {
   background:
     var(--stationery-grain) center / cover,
-    linear-gradient(135deg, #b17283, #804e65 62%, #583749);
+    linear-gradient(135deg, #c895a8, #a1718b 62%, #805c76);
   background-blend-mode: multiply;
-  box-shadow: inset 0 0 0 1px #dc9e8b91, inset 0 0 26px #50273b7d;
+  box-shadow: inset 0 0 0 1px #f5c5bdab, inset 0 0 26px #724c6766;
 }
 
 .mail-front {
@@ -380,7 +381,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   z-index: 3;
   pointer-events: none;
   clip-path: var(--fold-shape);
-  background: #583547;
+  background: #926b83;
 }
 
 .mail-front::before {
@@ -390,11 +391,11 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   border-radius: 5px;
   clip-path: var(--fold-shape);
   background:
-    linear-gradient(148deg, transparent 49%, #543245cc 50%, transparent 51%) left bottom / 52% 100% no-repeat,
-    linear-gradient(212deg, transparent 49%, #543245cc 50%, transparent 51%) right bottom / 52% 100% no-repeat,
-    linear-gradient(143deg, #aa788bc1, #77465edf 90%),
+    linear-gradient(148deg, transparent 49%, #7d586b93 50%, transparent 51%) left bottom / 52% 100% no-repeat,
+    linear-gradient(212deg, transparent 49%, #7d586b93 50%, transparent 51%) right bottom / 52% 100% no-repeat,
+    linear-gradient(143deg, #cc9fb1b5, #a37a91c9 90%),
     var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #e5b8a871, inset 0 -10px 22px #4e2b4447;
+  box-shadow: inset 0 0 0 1px #f2c4bf91, inset 0 -10px 22px #74526a36;
 }
 
 .mail-flap {
@@ -404,23 +405,37 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 100% 8%, 53% 98%, 47% 98%, 0 8%);
   background:
-    linear-gradient(150deg, #b67c90bd, #865569da),
+    linear-gradient(150deg, #d3a5b6bd, #a97d97d1),
     var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #e6ad967d;
+  box-shadow: inset 0 0 0 1px #f3c9be9b;
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
 }
 
-.mail-address {
-  position: absolute;
-  z-index: 5;
-  inset: 42% 6% auto;
-  color: #fff4df;
+.mail-intro {
+  z-index: 1;
+  grid-area: 1 / 1;
+  align-self: start;
+  display: grid;
+  gap: 8px;
+  max-width: 38ch;
+  padding-inline: 4px;
+  color: #fff4e6;
+  text-shadow: 0 2px 5px #1e102e, 0 1px 17px #2d163b;
+}
+
+.mail-intro h1 {
   font-family: var(--letter-font);
-  font-size: clamp(1.72rem, 5.3vw, 3.25rem);
+  font-size: clamp(2.15rem, 6vw, 3.65rem);
   font-style: italic;
   letter-spacing: 0;
-  text-shadow: 0 1px 4px #62302b;
+  line-height: 1;
 }
+
+.mail-intro p {
+  font: italic clamp(1.12rem, 2.8vw, 1.37rem) / 1.22 var(--letter-font);
+  text-wrap: balance;
+}
+
 
 .mail-wax {
   position: absolute;
@@ -432,8 +447,8 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform: translate(-50%, -50%);
   border: 3px double #daad9eae;
   border-radius: 48% 52% 49% 51%;
-  background: radial-gradient(circle at 30% 24%, #a6657d, #693c55 77%);
-  box-shadow: 0 7px 15px #44232e91, inset 0 0 0 2px #d18a9448;
+  background: radial-gradient(circle at 30% 24%, #b67b98, #825371 77%);
+  box-shadow: 0 7px 15px #50304480, inset 0 0 0 2px #d18a9448;
   color: #fff5e5;
   transition: transform .34s ease-in, opacity .24s .1s;
 }
@@ -492,6 +507,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-lock button:focus-visible { outline-color: #ffdbb9; outline-offset: 0; }
 
 .mail-hints {
+  grid-area: 2 / 1;
   display: grid;
   gap: 5px;
   color: #fff3dd;
