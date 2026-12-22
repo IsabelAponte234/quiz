@@ -86,8 +86,13 @@ h1 {
 
 .cover h1,
 .mail-intro h1 {
-  font-size: clamp(1.45rem, 6.4vw, 3.65rem);
-  white-space: nowrap;
+  color: #ffe2a0;
+  font-family: var(--title-font);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  text-shadow: 0 2px 8px #271037, 0 4px 30px #170b2edb;
 }
 
 .cover h1 { font-size: clamp(2.7rem, 7vw, 6.2rem); }
