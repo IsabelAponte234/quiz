@@ -100,7 +100,10 @@ async function reveal() {
         <p class="eyebrow">Para mi mejor amiga, Ale</p>
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
-        <p class="intro">¿Cuánto te acuerdas de nuestras aventuras? Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
+        <p class="intro">
+          <span>¿Cuánto te acuerdas de nuestras aventuras?</span>
+          <span>Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</span>
+        </p>
         <button class="primary" type="button" @click="start">
           Empezar el quiz <span aria-hidden="true">→</span>
         </button>
@@ -162,6 +165,7 @@ async function reveal() {
               @input="codeError = false"
             />
             <button type="submit" aria-label="Abrir mi carta">→</button>
+            <p id="code-hint">La fecha de tu cumpleaños</p>
           </form>
 
           <article v-if="screen === 'result'" class="letter" aria-labelledby="letter-title">
@@ -181,10 +185,9 @@ async function reveal() {
           </article>
         </div>
 
-        <div v-if="screen === 'reveal'" class="mail-hints">
-          <p id="code-hint">La fecha de tu cumpleaños</p>
-          <p v-if="codeError" id="code-error" role="alert">Esa clave no coincide. Inténtalo otra vez.</p>
-        </div>
+        <p v-if="screen === 'reveal' && codeError" id="code-error" class="mail-error" role="alert">
+          Esa clave no coincide. Inténtalo otra vez.
+        </p>
       </section>
     </section>
   </main>
