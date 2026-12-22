@@ -688,12 +688,65 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   to { opacity: 1; transform: translateY(0); }
 }
 
-@media (max-width: 520px) {
-  .page { padding-inline: 22px; }
-  .cover h1 { font-size: clamp(2.7rem, 12vw, 4.8rem); }
-  .question-sheet { --paper-slope: 3%; }
-  .question-paper { padding-inline: 20px; }
+@media (max-width: 520px), (max-height: 500px) and (orientation: landscape) {
+  .page { padding: 22px clamp(17px, 5vw, 24px) 30px; }
+  .scene-frame { inset: 8px; }
+
+  .cover { gap: 19px; }
+  .cover h1 { font-size: clamp(2.55rem, 12vw, 4.8rem); }
+  .cover .intro { max-width: 34ch; }
+
+  .question-sheet { --paper-slope: 3%; --arch-height: 49px; }
+  .question-paper { padding: 24px clamp(15px, 4vw, 22px) 34px; }
+  .question-title { font-size: clamp(1.58rem, 6.5vw, 2.15rem); }
   .progress-area { margin-bottom: 17px; }
+  .options { gap: 12px; margin-top: 20px; }
+  .option { min-height: 54px; padding: 11px 14px; }
+  .answer { gap: 12px; margin-top: 17px; padding-top: 13px; }
+  .answer .primary { width: 100%; }
+
+  .mail-scene { gap: 12px; padding-top: 2px; }
+  .mail-intro { gap: 7px; margin-bottom: 4px; }
+  .mail-intro p { max-width: 27ch; }
+  .mail-envelope {
+    --pocket-top: 0%;
+    grid-area: 2 / 1;
+    width: min(100%, 500px);
+    height: clamp(254px, 44svh, 355px);
+  }
+
+  .mail-flap { height: 60%; }
+  .mail-ornaments { inset: 4% 3% 5%; }
+  .mail-lock { width: min(207px, 82%); }
+  .mail-lock input { font-size: 16px; }
+  .mail-hints { grid-area: 3 / 1; }
+
+  .mail-open .mail-envelope {
+    --pocket-top: 23%;
+    grid-area: 1 / 1;
+    height: clamp(405px, calc(100svh - 56px), 680px);
+  }
+  .mail-open .mail-flap { height: 38%; }
+  .mail-open .mail-front { height: 20%; }
+  .mail-open .mail-owl {
+    right: -2%;
+    bottom: -1%;
+    width: clamp(73px, 22vw, 105px);
+  }
+
+  .letter {
+    inset: 6% 3% 6%;
+    padding: 12px clamp(10px, 3.8vw, 19px) clamp(76px, 13.5svh, 106px);
+  }
+  .letter-postmark { top: 8px; right: clamp(28px, 10vw, 47px); }
+  .letter-reading {
+    padding: 24px 8px 9px;
+    overscroll-behavior-y: contain;
+  }
+  .letter h1 { font-size: clamp(1.85rem, 8.4vw, 2.65rem); }
+  .letter .ornament { margin: 10px auto 14px; }
+  .letter .dedication { gap: 1em; font-size: clamp(1.14rem, 4.8vw, 1.31rem); line-height: 1.48; }
+  .letter .primary { min-height: 44px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
