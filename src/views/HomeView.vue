@@ -149,7 +149,7 @@ async function reveal() {
           <div class="mail-flap" aria-hidden="true"></div>
           <div class="mail-front" aria-hidden="true"></div>
 
-          <div class="mail-owl" aria-hidden="true"></div>
+          <div class="mail-bird" aria-hidden="true"></div>
 
           <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
             <input
