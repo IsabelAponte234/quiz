@@ -1,4 +1,12 @@
 @font-face {
+  font-family: Cinzel;
+  src: url('./cinzel.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'EB Garamond';
   src: url('./eb-garamond-italic.woff2') format('woff2');
   font-style: italic;
@@ -12,6 +20,7 @@
   background: #180e2d;
   font-synthesis: none;
   --peach: #f4ca9f;
+  --title-font: Cinzel, Georgia, 'Times New Roman', serif;
   --letter-font: 'EB Garamond', Georgia, 'Times New Roman', serif;
 }
 
@@ -39,37 +48,6 @@ p, h1 { margin: 0; }
   background: linear-gradient(#29163d50, #120a2c80), url('./bosque-violeta.jpg') center / cover;
 }
 
-.scene-frame {
-  pointer-events: none;
-  position: absolute;
-  z-index: -1;
-  inset: clamp(10px, 2vw, 26px);
-  border: 1px solid #eec18f70;
-}
-
-.scene-frame::before,
-.scene-frame::after {
-  content: '';
-  position: absolute;
-  inset: 5px;
-  border: 1px solid #eec18f30;
-}
-
-.scene-frame::after {
-  inset: 0;
-  border: 0;
-  background:
-    linear-gradient(var(--peach), var(--peach)) top left / 30px 2px,
-    linear-gradient(var(--peach), var(--peach)) top left / 2px 30px,
-    linear-gradient(var(--peach), var(--peach)) top right / 30px 2px,
-    linear-gradient(var(--peach), var(--peach)) top right / 2px 30px,
-    linear-gradient(var(--peach), var(--peach)) bottom left / 30px 2px,
-    linear-gradient(var(--peach), var(--peach)) bottom left / 2px 30px,
-    linear-gradient(var(--peach), var(--peach)) bottom right / 30px 2px,
-    linear-gradient(var(--peach), var(--peach)) bottom right / 2px 30px;
-  background-repeat: no-repeat;
-}
-
 .quiz {
   width: min(100%, 680px);
   text-align: center;
@@ -84,29 +62,13 @@ p, h1 { margin: 0; }
   padding: clamp(14px, 3vh, 35px) 0;
 }
 
-.seal {
-  width: clamp(74px, 10vw, 106px);
-  aspect-ratio: 1;
-  position: relative;
-  display: grid;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 50%;
-  color: var(--peach);
-  background: radial-gradient(circle, #5c3975c0, #211133ad 72%);
-  box-shadow: 0 0 36px #f3a97535, inset 0 0 20px #ead5b632;
+.cover-moon {
+  display: block;
+  width: clamp(76px, 11vw, 116px);
+  height: auto;
+  filter: drop-shadow(0 4px 14px #150d2ab8);
 }
 
-.seal::before {
-  content: '';
-  position: absolute;
-  inset: 6px;
-  border: 1px dashed currentColor;
-  border-radius: 50%;
-  opacity: .7;
-}
-
-.seal span { font-size: clamp(36px, 6vw, 57px); line-height: 1; }
 .eyebrow, .question-count, .score {
   font: 650 .73rem / 1.4 system-ui, sans-serif;
   letter-spacing: .2em;
@@ -123,12 +85,16 @@ h1 {
 }
 
 .cover h1 {
-  color: #fff4e7;
-  font-size: clamp(3.2rem, 8vw, 7.15rem);
-  text-shadow: 0 2px 8px #271037, 0 4px 34px #170b2ec9;
+  color: #ffe2a0;
+  font-family: var(--title-font);
+  font-size: clamp(2.7rem, 7vw, 6.2rem);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: 1.05;
+  text-shadow: 0 2px 8px #271037, 0 4px 30px #170b2edb;
 }
 
-.cover h1 em { color: #ffd0aa; font-weight: 400; }
+.cover h1 em { color: #ffd08a; font-style: normal; }
 
 .ornament {
   width: min(160px, 64%);
@@ -341,7 +307,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .feedback { font-size: 1.2rem; line-height: 1.45; }
 .feedback strong { font-weight: 700; }
 
-.quiz[data-screen='reveal'], .quiz[data-screen='result'] { align-self: start; }
+.quiz[data-screen='result'] { align-self: start; }
 
 .mail-scene {
   display: grid;
@@ -426,9 +392,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-intro h1 {
-  font-family: var(--letter-font);
-  font-size: clamp(2.15rem, 6vw, 3.65rem);
-  font-style: italic;
+  font-family: var(--title-font);
+  font-size: clamp(1.7rem, 5.5vw, 3.4rem);
+  font-style: normal;
   letter-spacing: 0;
   line-height: 1;
 }
@@ -439,84 +405,34 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 
-.mail-scene:not(.mail-open) .mail-front {
-  --fold-shape: polygon(0 45%, 14% 57%, 50% 81%, 86% 57%, 100% 45%, 100% 100%, 0 100%);
-  background: #5c3c6b;
+.mail-scene:not(.mail-open) .mail-envelope {
+  grid-area: 2 / 1;
+  width: min(100%, 640px);
+  height: auto;
+  aspect-ratio: 3 / 2;
+  --pocket-top: 0%;
 }
 
-.mail-scene:not(.mail-open) .mail-flap {
-  height: 49%;
-  clip-path: none;
-  border: 2px solid #dab17d;
-  border-radius: 11px 11px 52% 52% / 11px 11px 62% 62%;
-  background:
-    radial-gradient(ellipse at 48% 7%, #c89ec24d, transparent 72%),
-    linear-gradient(152deg, #9c70a1dc, #6a4488ed 74%, #5d3d78),
-    var(--stationery-grain) center / cover;
-  box-shadow: 0 7px 12px #2e173b6e, inset 0 0 0 3px #603f73b0;
-}
-
-.mail-scene:not(.mail-open) .mail-flap::before {
+.mail-envelope::after {
   content: '';
-  position: absolute;
-  inset: 7px clamp(10px, 3.1vw, 23px) 8px;
-  border: 3px double #f0cc92a3;
-  border-radius: 5px 5px 52% 52% / 5px 5px 64% 64%;
-  box-shadow: 0 1px 2px #45255a8c;
-  pointer-events: none;
-}
-
-.mail-ornaments {
   position: absolute;
   z-index: 5;
-  inset: var(--pocket-top) 0 0;
-  color: #ffe0a8;
+  inset: 0;
+  background: url('./sobre-violeta.webp') center / contain no-repeat;
+  filter: drop-shadow(0 9px 12px #1b10296b);
   pointer-events: none;
+  transition: opacity .26s ease-out;
 }
 
-.mail-ornaments span {
-  position: absolute;
-  top: 20%;
-  font-size: clamp(1.14rem, 4vw, 1.65rem);
-  text-shadow: 0 1px 3px #452158;
-}
-.mail-ornaments span:first-child { left: 14%; }
-.mail-ornaments span:last-child { right: 14%; }
-
-.mail-ornaments::before,
-.mail-ornaments::after {
-  content: '';
-  position: absolute;
-  background:
-    linear-gradient(90deg, #392154, #6c4290 16%, #8e60b4 32%, #624086 61%, #392154),
-    repeating-linear-gradient(0deg, #fff6f229 0 1px, transparent 1px 3px);
-  background-blend-mode: screen;
-  filter: drop-shadow(1px 3px 3px #351a4f8f);
-}
-
-.mail-ornaments::before {
-  inset: -1% auto -1%;
-  left: 50%;
-  width: clamp(42px, 12%, 76px);
-  transform: translateX(-50%);
-  border-inline: 2px double #c6a3d699;
-  border-radius: 4px 5px 4px 5px;
-}
-
-.mail-ornaments::after {
-  left: 29%;
-  top: 48%;
-  bottom: 7%;
-  width: 42%;
-  clip-path: polygon(37% 0, 58% 1%, 68% 24%, 97% 38%, 87% 44%, 92% 61%, 68% 51%, 54% 33%, 32% 64%, 24% 100%, 17% 83%, 5% 88%, 21% 58%, 35% 24%);
-}
+.mail-scene:not(.mail-open) :is(.mail-back, .mail-flap, .mail-front) { opacity: 0; }
+.mail-open .mail-envelope::after { opacity: 0; }
 
 .mail-owl {
   position: absolute;
   z-index: 7;
   bottom: calc(21% + 14px);
   left: 50%;
-  width: clamp(120px, 22vw, 168px);
+  width: clamp(91px, 19vw, 146px);
   aspect-ratio: 1;
   transform: translateX(-50%);
   background: url('./buho-cartero.png') left center / 200% 100% no-repeat;
@@ -595,7 +511,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-hints {
-  grid-area: 2 / 1;
+  grid-area: 3 / 1;
   display: grid;
   gap: 5px;
   color: #fff3dd;
@@ -733,10 +649,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 
 @media (max-width: 520px), (max-height: 500px) and (orientation: landscape) {
   .page { overflow-x: clip; padding: 22px clamp(17px, 5vw, 24px) 30px; }
-  .scene-frame { inset: 8px; }
 
   .cover { gap: 19px; }
-  .cover h1 { font-size: clamp(2.55rem, 12vw, 4.8rem); }
+  .cover h1 { font-size: clamp(1.95rem, 8vw, 3.25rem); }
   .cover .intro { max-width: 34ch; }
 
   .question-sheet { --paper-slope: 3%; --arch-height: 49px; }
@@ -752,18 +667,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .mail-scene { gap: 12px; padding-top: 2px; }
   .mail-intro { gap: 7px; margin-bottom: 4px; }
   .mail-intro p { max-width: 27ch; }
-  .mail-envelope {
-    --pocket-top: 0%;
-    grid-area: 2 / 1;
-    width: min(100%, 500px);
-    height: clamp(254px, 44svh, 355px);
-  }
-
-  .mail-flap { height: 60%; }
-  .mail-scene:not(.mail-open) .mail-flap { height: 67%; }
+  .mail-scene:not(.mail-open) .mail-envelope { width: min(100%, 500px); }
   .mail-lock { width: min(207px, 82%); }
   .mail-lock input { font-size: 16px; }
-  .mail-hints { grid-area: 3 / 1; }
 
   .mail-open .mail-envelope {
     --pocket-top: 23%;
@@ -795,6 +701,6 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 
 @media (prefers-reduced-motion: reduce) {
   .cover, .question-sheet, .letter, .mail-open .mail-owl { animation: none; }
-  .primary, .option, .mail-flap, .letter .dedication p { transition: none; }
+  .primary, .option, .mail-flap, .mail-envelope::after, .letter .dedication p { transition: none; }
   .letter-paragraph-pending { opacity: 1; transform: none; }
 }

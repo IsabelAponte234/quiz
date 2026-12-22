@@ -89,7 +89,6 @@ async function reveal() {
 
 <template>
   <main class="page">
-    <div class="scene-frame" aria-hidden="true"></div>
     <section class="quiz" aria-label="Quiz de amistad" :data-screen="screen">
       <header v-if="screen === 'question'" class="progress-area">
         <p class="question-count">Pregunta {{ index + 1 }} de {{ questions.length }}</p>
@@ -97,7 +96,7 @@ async function reveal() {
       </header>
 
       <section v-if="screen === 'start'" class="cover">
-        <div class="seal" aria-hidden="true"><span>♡</span></div>
+        <img class="cover-moon" src="../assets/luna-esmeralda.png" alt="" width="200" height="200" />
         <p class="eyebrow">Para mi mejor amiga, Ale</p>
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
@@ -150,9 +149,6 @@ async function reveal() {
           <div class="mail-flap" aria-hidden="true"></div>
           <div class="mail-front" aria-hidden="true"></div>
 
-          <div v-if="screen === 'reveal'" class="mail-ornaments" aria-hidden="true">
-            <span>✧</span><span>✧</span>
-          </div>
           <div class="mail-owl" aria-hidden="true"></div>
 
           <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
