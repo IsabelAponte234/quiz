@@ -9,6 +9,7 @@ const score = ref(0)
 const heading = ref(null)
 const nextButton = ref(null)
 const letterContent = ref(null)
+const letterReading = ref(null)
 const enteredCode = ref('')
 const codeError = ref(false)
 const question = computed(() => questions[index.value])
@@ -32,7 +33,7 @@ function showParagraphsOnScroll() {
       target.classList.remove('letter-paragraph-pending')
       observer.unobserve(target)
     }
-  }, { threshold: 0.12 })
+  }, { root: letterReading.value, threshold: 0.12 })
 
   for (const paragraph of letterContent.value.querySelectorAll('p')) {
     paragraph.classList.add('letter-paragraph-pending')
@@ -141,44 +142,48 @@ async function reveal() {
       <section v-else class="mail-scene" :class="{ 'mail-open': screen === 'result' }">
         <div class="mail-envelope">
           <div class="mail-back" aria-hidden="true"></div>
-          <div class="mail-insert" aria-hidden="true"><span>✧</span></div>
-          <div class="mail-front" aria-hidden="true"></div>
           <div class="mail-flap" aria-hidden="true"></div>
-          <div class="mail-wax" aria-hidden="true">♡</div>
+          <div class="mail-front" aria-hidden="true"></div>
+
           <h1 v-if="screen === 'reveal'" ref="heading" class="mail-address" tabindex="-1">
             Para Alexandra
           </h1>
+
+          <div class="mail-wax">
+            <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
+              <span class="wax-heart" aria-hidden="true">♡</span>
+              <input
+                v-model="enteredCode"
+                type="text"
+                autocomplete="off"
+                aria-label="Clave de la carta"
+                :aria-describedby="codeError ? 'code-hint code-error' : 'code-hint'"
+                :aria-invalid="codeError"
+                @input="codeError = false"
+              />
+              <button type="submit" aria-label="Abrir mi carta">→</button>
+            </form>
+          </div>
+
+          <article v-if="screen === 'result'" class="letter" aria-labelledby="letter-title">
+            <div ref="letterReading" class="letter-reading" tabindex="0" role="region" aria-label="Mensaje de la carta">
+              <h1 id="letter-title" ref="heading" tabindex="-1">Hola, <em>Alexandra.</em></h1>
+              <div class="ornament" aria-hidden="true">◆</div>
+              <div ref="letterContent" class="dedication">
+                <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
+              </div>
+              <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
+              <button class="primary" type="button" @click="start">
+                Volver a jugar <span aria-hidden="true">↻</span>
+              </button>
+            </div>
+          </article>
         </div>
 
-        <form v-if="screen === 'reveal'" class="letter-lock" @submit.prevent="reveal">
-          <label for="letter-code">Clave de la carta</label>
+        <div v-if="screen === 'reveal'" class="mail-hints">
           <p id="code-hint">La fecha de tu cumpleaños</p>
-          <input
-            id="letter-code"
-            v-model="enteredCode"
-            type="text"
-            autocomplete="off"
-            :aria-describedby="codeError ? 'code-hint code-error' : 'code-hint'"
-            :aria-invalid="codeError"
-            @input="codeError = false"
-          />
           <p v-if="codeError" id="code-error" role="alert">Esa clave no coincide. Inténtalo otra vez.</p>
-          <button class="primary" type="submit">
-            Abrir mi carta <span aria-hidden="true">✧</span>
-          </button>
-        </form>
-
-        <article v-else class="paper letter" aria-labelledby="letter-title">
-          <h1 id="letter-title" ref="heading" tabindex="-1">Hola, <em>Alexandra.</em></h1>
-          <div class="ornament" aria-hidden="true">◆</div>
-          <div ref="letterContent" class="dedication">
-            <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
-          </div>
-          <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
-          <button class="primary" type="button" @click="start">
-            Volver a jugar <span aria-hidden="true">↻</span>
-          </button>
-        </article>
+        </div>
       </section>
     </section>
   </main>
