@@ -451,7 +451,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-scene:not(.mail-open) .mail-bird {
-  --bird-edge: clamp(2.5px, .4vw, 4px);
+  --bird-edge: clamp(1.5px, .2vw, 2px);
   filter:
     drop-shadow(var(--bird-edge) 0 #6b4c79)
     drop-shadow(calc(-1 * var(--bird-edge)) 0 #6b4c79)
