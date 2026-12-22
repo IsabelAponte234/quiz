@@ -101,7 +101,7 @@ async function reveal() {
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
         <div class="intro">
-          <p>¿Cuánto te acuerdas de nuestras aventuras?</p>
+          <p>¿Cuánto te acuerdas de nuestras <span class="intro-ending">aventuras?</span></p>
           <p>Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
         </div>
         <button class="primary" type="button" @click="start">

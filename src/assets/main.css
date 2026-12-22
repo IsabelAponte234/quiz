@@ -450,6 +450,17 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   pointer-events: none;
 }
 
+.mail-scene:not(.mail-open) .mail-bird::before {
+  content: '';
+  position: absolute;
+  inset: -6%;
+  border: clamp(3px, .6vw, 5px) double #8a817d;
+  border-top-color: #a89d93;
+  border-bottom-color: #655b59;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #473c42, 0 2px 4px #2a1c2c80, inset 0 0 0 1px #473c42;
+}
+
 .mail-open .mail-bird {
   top: auto;
   bottom: -3%;
@@ -716,6 +727,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 @media (max-width: 520px) and (orientation: portrait) {
   .cover { --cover-copy-width: min(100%, clamp(210px, 56vw, 250px)); }
   .cover .intro, .cover .primary { width: var(--cover-copy-width); }
+  .intro-ending { display: block; }
 }
 
 @media (prefers-reduced-motion: reduce) {
