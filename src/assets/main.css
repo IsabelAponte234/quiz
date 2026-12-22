@@ -450,15 +450,14 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   pointer-events: none;
 }
 
-.mail-scene:not(.mail-open) .mail-bird::before {
-  content: '';
-  position: absolute;
-  inset: -6%;
-  border: clamp(3px, .6vw, 5px) double #8a817d;
-  border-top-color: #a89d93;
-  border-bottom-color: #655b59;
-  border-radius: 50%;
-  box-shadow: 0 0 0 1px #473c42, 0 2px 4px #2a1c2c80, inset 0 0 0 1px #473c42;
+.mail-scene:not(.mail-open) .mail-bird {
+  --bird-edge: clamp(1px, .2vw, 1.5px);
+  filter:
+    drop-shadow(var(--bird-edge) 0 #8a817d)
+    drop-shadow(calc(-1 * var(--bird-edge)) 0 #8a817d)
+    drop-shadow(0 calc(-1 * var(--bird-edge)) #a89d93)
+    drop-shadow(0 var(--bird-edge) #655b59)
+    drop-shadow(0 4px 7px #47223469);
 }
 
 .mail-open .mail-bird {
