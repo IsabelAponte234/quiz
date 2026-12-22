@@ -369,11 +369,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-back {
+  border: 2px solid #d2a970bc;
+  border-radius: 12px;
   background:
-    var(--stationery-grain) center / cover,
-    linear-gradient(135deg, #a96775, #854153 62%, #6d334d);
-  background-blend-mode: multiply;
-  box-shadow: inset 0 0 0 1px #f5c5bdab, inset 0 0 26px #724c6766;
+    linear-gradient(145deg, #805894e6, #4c2b64eb 66%, #3a2253),
+    var(--stationery-grain) center / cover;
+  box-shadow: inset 0 0 0 3px #3b234e9c, inset 0 0 25px #2c17396b;
 }
 
 .mail-front {
@@ -381,7 +382,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   z-index: 3;
   pointer-events: none;
   clip-path: var(--fold-shape);
-  background: #642e48;
+  background: #5c3c6b;
 }
 
 .mail-front::before {
@@ -391,11 +392,11 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   border-radius: 5px;
   clip-path: var(--fold-shape);
   background:
-    linear-gradient(148deg, transparent 49%, #602e4ba1 50%, transparent 51%) left bottom / 52% 100% no-repeat,
-    linear-gradient(212deg, transparent 49%, #602e4ba1 50%, transparent 51%) right bottom / 52% 100% no-repeat,
-    linear-gradient(143deg, #9f6476d4, #854153e0 90%),
+    linear-gradient(148deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) left bottom / 53% 100% no-repeat,
+    linear-gradient(212deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) right bottom / 53% 100% no-repeat,
+    linear-gradient(115deg, #795393d9, #563478ed),
     var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #f2c4bf91, inset 0 -10px 22px #74526a36;
+  box-shadow: inset 0 0 0 1px #dfb5818c, inset 0 -13px 23px #35214761;
 }
 
 .mail-flap {
@@ -405,13 +406,14 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 100% 8%, 53% 98%, 47% 98%, 0 8%);
   background:
-    linear-gradient(150deg, #b27882bf, #854153ed),
+    linear-gradient(152deg, #9c70a1dc, #6a4488ed 74%, #5d3d78),
     var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #f3c9be9b;
+  box-shadow: inset 0 0 0 1px #e2bc8aa1;
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
 }
 
 .mail-intro {
+  transform: translateY(clamp(-17px, -2.2vh, -10px));
   z-index: 1;
   grid-area: 1 / 1;
   align-self: start;
@@ -437,28 +439,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 
-.mail-scene:not(.mail-open) .mail-back {
-  border: 2px solid #d2a970bc;
-  border-radius: 12px;
-  background:
-    linear-gradient(145deg, #805894e6, #4c2b64eb 66%, #3a2253),
-    var(--stationery-grain) center / cover;
-  background-blend-mode: normal;
-  box-shadow: inset 0 0 0 3px #3b234e9c, inset 0 0 25px #2c17396b;
-}
-
 .mail-scene:not(.mail-open) .mail-front {
   --fold-shape: polygon(0 45%, 14% 57%, 50% 81%, 86% 57%, 100% 45%, 100% 100%, 0 100%);
   background: #5c3c6b;
-}
-
-.mail-scene:not(.mail-open) .mail-front::before {
-  background:
-    linear-gradient(148deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) left bottom / 53% 100% no-repeat,
-    linear-gradient(212deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) right bottom / 53% 100% no-repeat,
-    linear-gradient(115deg, #795393d9, #563478ed),
-    var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #dfb5818c, inset 0 -13px 23px #35214761;
 }
 
 .mail-scene:not(.mail-open) .mail-flap {
@@ -561,11 +544,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   min-height: 48px;
   transform: translate(-50%, -50%);
   padding: 3px;
-  border: 3px double #eabda3;
+  border: 2px solid #d5b1e5a0;
   border-radius: 6px;
-  background: #f5dfbc;
-  box-shadow: 0 3px 12px #552c4561;
-  color: #592b43;
+  background: #643a823b;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 3px 12px #35204961;
+  color: #fff6ec;
 }
 
 .mail-moon {
@@ -583,13 +567,13 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   padding: 3px 8px;
   border: 0;
   border-radius: 3px 0 0 3px;
-  background: #fff5e3;
+  background: #39214f55;
   color: inherit;
   font: 600 .99rem / 1.25 system-ui, sans-serif;
   text-align: center;
 }
-.mail-lock input:focus-visible { outline: 2px solid #82536c; outline-offset: -2px; }
-.mail-lock input[aria-invalid='true'] { box-shadow: inset 0 -2px #ab5d53; }
+.mail-lock input:focus-visible { outline: 2px solid #efcfeb; outline-offset: -2px; }
+.mail-lock input[aria-invalid='true'] { box-shadow: inset 0 -2px #ffb9b0; }
 
 .mail-lock button {
   flex: 0 0 44px;
@@ -597,12 +581,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   padding: 0;
   border: 0;
   border-radius: 0 3px 3px 0;
-  background: #854153;
+  background: #4c2c6e9e;
   color: #fff3de;
   font-size: 1.4rem;
   cursor: pointer;
 }
-.mail-lock button:hover { background: #71354a; }
+.mail-lock button:hover { background: #4c2c6ed6; }
 .mail-lock button:focus-visible { outline-color: #fff3de; outline-offset: -3px; }
 
 @keyframes owl-wake {
