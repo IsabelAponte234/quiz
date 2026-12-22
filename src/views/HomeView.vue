@@ -171,6 +171,7 @@ async function reveal() {
               <div class="ornament" aria-hidden="true">◆</div>
               <div ref="letterContent" class="dedication">
                 <p v-for="paragraph in dedication" :key="paragraph">{{ paragraph }}</p>
+                <p class="letter-signature">De parte de Isabel, tu mejor amiga.</p>
               </div>
               <p class="score">{{ score }} de {{ questions.length }} aciertos</p>
               <button class="primary" type="button" @click="start">

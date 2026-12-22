@@ -453,15 +453,21 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-lock {
   position: absolute;
   z-index: 6;
-  top: 79%;
-  left: 50%;
+  right: 8%;
+  bottom: 12%;
   display: flex;
-  width: min(196px, 72%);
-  min-height: 48px;
-  transform: translate(-50%, -50%);
-  border-radius: 6px;
-  background: #49275c16;
+  width: clamp(153px, 40%, 178px);
+  min-height: 44px;
   color: #fff6ec;
+}
+
+.mail-lock::after {
+  content: '';
+  position: absolute;
+  inset: auto 44px 6px 5px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #dfc5b6bb 22%, #dfc5b6bb 78%, transparent);
+  pointer-events: none;
 }
 
 .mail-moon {
@@ -476,13 +482,13 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-lock input {
   flex: 1 1 auto;
   min-width: 0;
-  padding: 3px 8px;
+  padding: 3px 5px;
   border: 0;
-  border-radius: 3px 0 0 3px;
-  background: #2d183f39;
+  background: transparent;
   color: inherit;
-  font: 600 .99rem / 1.25 system-ui, sans-serif;
+  font: 600 1rem / 1.25 system-ui, sans-serif;
   text-align: center;
+  text-shadow: 0 1px 4px #27132e;
 }
 .mail-lock input:focus-visible { outline: 2px solid #efcfeb; outline-offset: -2px; }
 .mail-lock input[aria-invalid='true'] { box-shadow: inset 0 -2px #ffb9b0; }
@@ -492,13 +498,14 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   min-height: 44px;
   padding: 0;
   border: 0;
-  border-radius: 0 3px 3px 0;
-  background: #4c2c6e56;
+  border-radius: 4px;
+  background: transparent;
   color: #fff3de;
-  font-size: 1.4rem;
+  font-size: 1rem;
+  text-shadow: 0 1px 3px #27132e;
   cursor: pointer;
 }
-.mail-lock button:hover { background: #4c2c6ed6; }
+.mail-lock button:hover { background: #fff3de15; }
 .mail-lock button:focus-visible { outline-color: #fff3de; outline-offset: -3px; }
 
 @keyframes bird-wake {
@@ -620,6 +627,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .letter .ornament { margin: 12px auto 18px; }
 .letter .ornament, .letter .score { color: #834d45; }
 .letter .dedication { margin-inline: auto; text-align: left; }
+.letter-signature { color: #834d45; font-weight: 600; }
 .letter .dedication p { transition: opacity .45s ease-out, transform .45s ease-out; }
 .letter-paragraph-pending { opacity: 0; transform: translateY(11px); }
 .letter .score { margin: 20px 0 12px; }
@@ -664,8 +672,6 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .mail-intro { gap: 7px; margin-bottom: 4px; }
   .mail-intro p { max-width: 27ch; }
   .mail-scene:not(.mail-open) .mail-envelope { width: min(100%, 500px); }
-  .mail-lock { width: min(207px, 82%); }
-  .mail-lock input { font-size: 16px; }
 
   .mail-open .mail-envelope {
     --pocket-top: 23%;
