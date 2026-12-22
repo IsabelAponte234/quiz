@@ -371,7 +371,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-back {
   background:
     var(--stationery-grain) center / cover,
-    linear-gradient(135deg, #c895a8, #a1718b 62%, #805c76);
+    linear-gradient(135deg, #a96775, #854153 62%, #6d334d);
   background-blend-mode: multiply;
   box-shadow: inset 0 0 0 1px #f5c5bdab, inset 0 0 26px #724c6766;
 }
@@ -381,7 +381,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   z-index: 3;
   pointer-events: none;
   clip-path: var(--fold-shape);
-  background: #926b83;
+  background: #642e48;
 }
 
 .mail-front::before {
@@ -391,9 +391,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   border-radius: 5px;
   clip-path: var(--fold-shape);
   background:
-    linear-gradient(148deg, transparent 49%, #7d586b93 50%, transparent 51%) left bottom / 52% 100% no-repeat,
-    linear-gradient(212deg, transparent 49%, #7d586b93 50%, transparent 51%) right bottom / 52% 100% no-repeat,
-    linear-gradient(143deg, #cc9fb1b5, #a37a91c9 90%),
+    linear-gradient(148deg, transparent 49%, #602e4ba1 50%, transparent 51%) left bottom / 52% 100% no-repeat,
+    linear-gradient(212deg, transparent 49%, #602e4ba1 50%, transparent 51%) right bottom / 52% 100% no-repeat,
+    linear-gradient(143deg, #9f6476d4, #854153e0 90%),
     var(--stationery-grain) center / cover;
   box-shadow: inset 0 0 0 1px #f2c4bf91, inset 0 -10px 22px #74526a36;
 }
@@ -405,7 +405,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 100% 8%, 53% 98%, 47% 98%, 0 8%);
   background:
-    linear-gradient(150deg, #d3a5b6bd, #a97d97d1),
+    linear-gradient(150deg, #b27882bf, #854153ed),
     var(--stationery-grain) center / cover;
   box-shadow: inset 0 0 0 1px #f3c9be9b;
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
@@ -437,30 +437,76 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 
-.mail-wax {
+.mail-ornaments {
   position: absolute;
-  z-index: 6;
-  top: 72%;
-  left: 50%;
-  width: clamp(112px, 22vw, 150px);
+  z-index: 5;
+  inset: 30% 2.4% 4.5%;
+  border: 1px solid #f4c7ad70;
+  border-radius: 5px;
+  box-shadow: inset 0 0 0 5px #f4c7ad17;
+  color: #f5d6b7;
+  pointer-events: none;
+}
+
+.mail-ornaments span {
+  position: absolute;
+  top: 7%;
+  font-size: clamp(1.08rem, 4vw, 1.65rem);
+  text-shadow: 0 1px 3px #673549;
+}
+.mail-ornaments span:first-child { left: 6%; }
+.mail-ornaments span:last-child { right: 6%; }
+
+.mail-ornaments::before,
+.mail-ornaments::after {
+  content: '';
+  position: absolute;
+  bottom: 5%;
+  width: clamp(20px, 7vw, 42px);
   aspect-ratio: 1;
-  transform: translate(-50%, -50%);
-  border: 3px double #daad9eae;
-  border-radius: 48% 52% 49% 51%;
-  background: radial-gradient(circle at 30% 24%, #b67b98, #825371 77%);
-  box-shadow: 0 7px 15px #50304480, inset 0 0 0 2px #d18a9448;
-  color: #fff5e5;
-  transition: transform .34s ease-in, opacity .24s .1s;
+  border-bottom: 2px double #f4c7ad91;
+}
+.mail-ornaments::before { left: 3%; border-left: 2px double #f4c7ad91; border-radius: 0 0 0 65%; }
+.mail-ornaments::after { right: 3%; border-right: 2px double #f4c7ad91; border-radius: 0 0 65% 0; }
+
+.mail-owl {
+  position: absolute;
+  z-index: 7;
+  bottom: calc(21% + 14px);
+  left: 50%;
+  width: clamp(120px, 22vw, 168px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: url('./buho-cartero.png') left center / 200% 100% no-repeat;
+  filter: drop-shadow(0 4px 7px #47223469);
+  pointer-events: none;
+}
+
+.mail-open .mail-owl {
+  bottom: -3%;
+  left: auto;
+  right: -3.7%;
+  width: clamp(82px, 15vw, 132px);
+  transform: none;
+  background-position: right center;
+  animation: owl-wake .5s .54s ease-out both;
 }
 
 .mail-lock {
   position: absolute;
-  inset: 6% 8%;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 3px;
+  z-index: 6;
+  top: 79%;
+  left: 50%;
+  display: flex;
+  width: min(196px, 72%);
+  min-height: 48px;
+  transform: translate(-50%, -50%);
+  padding: 3px;
+  border: 3px double #eabda3;
+  border-radius: 6px;
+  background: #f5dfbc;
+  box-shadow: 0 3px 12px #552c4561;
+  color: #592b43;
 }
 
 .mail-moon {
@@ -472,39 +518,38 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform: rotate(-24deg);
 }
 
-.mail-lock .mail-moon { font-size: clamp(1.15rem, 3vw, 1.5rem); }
-
-
 .mail-lock input {
-  width: 100%;
+  flex: 1 1 auto;
   min-width: 0;
-  min-height: 30px;
-  padding: 2px;
+  padding: 3px 8px;
   border: 0;
-  border-bottom: 1px solid #ffdcc4b6;
-  border-radius: 0;
-  background: #46202a36;
+  border-radius: 3px 0 0 3px;
+  background: #fff5e3;
   color: inherit;
-  font: 600 clamp(.8rem, 2.7vw, 1rem) / 1.25 system-ui, sans-serif;
+  font: 600 .99rem / 1.25 system-ui, sans-serif;
   text-align: center;
 }
-.mail-lock input:focus-visible { outline: 2px solid #ffdbb9; outline-offset: 1px; }
-.mail-lock input[aria-invalid='true'] { border-bottom-color: #ffb3a6; }
+.mail-lock input:focus-visible { outline: 2px solid #82536c; outline-offset: -2px; }
+.mail-lock input[aria-invalid='true'] { box-shadow: inset 0 -2px #ab5d53; }
 
 .mail-lock button {
-  width: 44px;
-  height: 32px;
+  flex: 0 0 44px;
+  min-height: 44px;
   padding: 0;
-  border: 1px solid transparent;
-  border-radius: 50%;
-  color: inherit;
-  background: transparent;
-  font-size: 1.32rem;
-  line-height: 1;
+  border: 0;
+  border-radius: 0 3px 3px 0;
+  background: #854153;
+  color: #fff3de;
+  font-size: 1.4rem;
   cursor: pointer;
 }
-.mail-lock button:hover { border-color: #ffdcc4a3; background: #fff0d51a; }
-.mail-lock button:focus-visible { outline-color: #ffdbb9; outline-offset: 0; }
+.mail-lock button:hover { background: #71354a; }
+.mail-lock button:focus-visible { outline-color: #fff3de; outline-offset: -3px; }
+
+@keyframes owl-wake {
+  from { opacity: 0; transform: translateY(7px) rotate(-5deg); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 .mail-hints {
   grid-area: 2 / 1;
@@ -532,7 +577,6 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
     var(--stationery-grain) center / cover;
 }
 
-.mail-open .mail-wax { transform: translate(-16%, -34%) rotate(18deg); opacity: 0; pointer-events: none; }
 .mail-open .mail-front {
   top: auto;
   height: 25%;
@@ -653,7 +697,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cover, .question-sheet, .letter { animation: none; }
-  .primary, .option, .mail-flap, .mail-wax, .letter .dedication p { transition: none; }
+  .cover, .question-sheet, .letter, .mail-open .mail-owl { animation: none; }
+  .primary, .option, .mail-flap, .letter .dedication p { transition: none; }
   .letter-paragraph-pending { opacity: 1; transform: none; }
 }

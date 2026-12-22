@@ -150,21 +150,23 @@ async function reveal() {
           <div class="mail-flap" aria-hidden="true"></div>
           <div class="mail-front" aria-hidden="true"></div>
 
-          <div class="mail-wax">
-            <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
-              <span class="mail-moon" aria-hidden="true"></span>
-              <input
-                v-model="enteredCode"
-                type="text"
-                autocomplete="off"
-                aria-label="Clave de la carta"
-                :aria-describedby="codeError ? 'code-hint code-error' : 'code-hint'"
-                :aria-invalid="codeError"
-                @input="codeError = false"
-              />
-              <button type="submit" aria-label="Abrir mi carta">→</button>
-            </form>
+          <div v-if="screen === 'reveal'" class="mail-ornaments" aria-hidden="true">
+            <span>✧</span><span>✧</span>
           </div>
+          <div class="mail-owl" aria-hidden="true"></div>
+
+          <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
+            <input
+              v-model="enteredCode"
+              type="text"
+              autocomplete="off"
+              aria-label="Clave de la carta"
+              :aria-describedby="codeError ? 'code-hint code-error' : 'code-hint'"
+              :aria-invalid="codeError"
+              @input="codeError = false"
+            />
+            <button type="submit" aria-label="Abrir mi carta">→</button>
+          </form>
 
           <article v-if="screen === 'result'" class="letter" aria-labelledby="letter-title">
             <span class="letter-postmark" aria-hidden="true"><span class="mail-moon"></span></span>
