@@ -84,8 +84,7 @@ h1 {
   text-wrap: balance;
 }
 
-.cover h1,
-.mail-intro h1 {
+.cover h1 {
   color: #ffe2a0;
   font-family: var(--title-font);
   font-weight: 500;
@@ -395,23 +394,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   z-index: 1;
   grid-area: 1 / 1;
   align-self: start;
-  display: grid;
-  gap: 8px;
-  justify-items: center;
   width: min(100%, 690px);
   padding-inline: 4px;
   color: #fff4e6;
   text-shadow: 0 2px 5px #1e102e, 0 1px 17px #2d163b;
-}
-
-.mail-intro h1 {
-  font-size: clamp(1.45rem, 6.4vw, 3.65rem);
-  white-space: nowrap;
-}
-
-.mail-intro p {
   font: italic clamp(1.12rem, 2.8vw, 1.37rem) / 1.22 var(--letter-font);
-  text-wrap: balance;
+  letter-spacing: normal;
 }
 
 
@@ -690,8 +678,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .answer .primary { width: 100%; }
 
   .mail-scene { gap: 12px; padding-top: 2px; }
-  .mail-intro { gap: 7px; margin-bottom: 4px; }
-  .mail-intro p { max-width: 27ch; }
+  .mail-intro { max-width: 27ch; margin-bottom: 4px; }
   .mail-scene:not(.mail-open) .mail-envelope { width: min(100%, 500px); }
   .mail-scene:not(.mail-open) .mail-bird { width: clamp(65px, 18vw, 97px); }
 
