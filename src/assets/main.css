@@ -441,7 +441,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-bird {
   position: absolute;
   z-index: 7;
-  top: 72%;
+  top: 68%;
   left: 50%;
   width: clamp(91px, 19vw, 146px);
   aspect-ratio: 1;
@@ -665,9 +665,10 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   .cover { gap: 19px; }
   .cover h1 { font-size: clamp(1.95rem, 8vw, 3.25rem); }
   .cover .intro {
-    font-size: clamp(.95rem, 4.1vw, 1.1rem);
-    font-style: normal;
-    line-height: 1.5;
+    width: min(100%, 38ch);
+    font-family: var(--letter-font);
+    font-size: clamp(1rem, 4.4vw, 1.15rem);
+    font-weight: 500;
   }
 
   .question-sheet { --paper-slope: 3%; --arch-height: 49px; }
