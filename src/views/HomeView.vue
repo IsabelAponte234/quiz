@@ -100,10 +100,10 @@ async function reveal() {
         <p class="eyebrow">Para mi mejor amiga, Ale</p>
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>
-        <p class="intro">
-          <span>¿Cuánto te acuerdas de nuestras aventuras?</span>
-          <span>Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</span>
-        </p>
+        <div class="intro">
+          <p>¿Cuánto te acuerdas de nuestras aventuras?</p>
+          <p>Responde {{ questions.length }} preguntas y descubre el mensaje que te dejé al final.</p>
+        </div>
         <button class="primary" type="button" @click="start">
           Empezar el quiz <span aria-hidden="true">→</span>
         </button>
