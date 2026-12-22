@@ -748,7 +748,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 @media (max-width: 520px), (max-height: 500px) and (orientation: landscape) {
-  .page { padding: 22px clamp(17px, 5vw, 24px) 30px; }
+  .page { overflow-x: clip; padding: 22px clamp(17px, 5vw, 24px) 30px; }
   .scene-frame { inset: 8px; }
 
   .cover { gap: 19px; }
