@@ -151,7 +151,7 @@ async function reveal() {
 
           <div class="mail-wax">
             <form v-if="screen === 'reveal'" class="mail-lock" @submit.prevent="reveal">
-              <span class="wax-heart" aria-hidden="true">♡</span>
+              <span class="mail-moon" aria-hidden="true"></span>
               <input
                 v-model="enteredCode"
                 type="text"
@@ -166,7 +166,7 @@ async function reveal() {
           </div>
 
           <article v-if="screen === 'result'" class="letter" aria-labelledby="letter-title">
-            <span class="letter-postmark" aria-hidden="true">♡</span>
+            <span class="letter-postmark" aria-hidden="true"><span class="mail-moon"></span></span>
             <div ref="letterReading" class="letter-reading" tabindex="0" role="region" aria-label="Mensaje de la carta">
               <h1 id="letter-title" ref="heading" tabindex="-1">Hola, <em>Alexandra.</em></h1>
               <div class="ornament" aria-hidden="true">◆</div>
