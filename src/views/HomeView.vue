@@ -96,7 +96,7 @@ async function reveal() {
       </header>
 
       <section v-if="screen === 'start'" class="cover">
-        <img class="cover-moon" src="../assets/luna-esmeralda.png" alt="" width="200" height="200" />
+        <img class="cover-moon" src="../assets/luna-del-bosque.webp" alt="" width="200" height="200" />
         <p class="eyebrow">Para mi mejor amiga, Ale</p>
         <h1>Un quiz sobre<br /><em>nosotras.</em></h1>
         <div class="ornament" aria-hidden="true">◆</div>

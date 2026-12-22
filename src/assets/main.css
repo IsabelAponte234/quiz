@@ -84,15 +84,13 @@ h1 {
   text-wrap: balance;
 }
 
-.cover h1 {
-  color: #ffe2a0;
-  font-family: var(--title-font);
-  font-size: clamp(2.7rem, 7vw, 6.2rem);
-  font-weight: 500;
-  letter-spacing: -.045em;
-  line-height: 1.05;
-  text-shadow: 0 2px 8px #271037, 0 4px 30px #170b2edb;
+.cover h1,
+.mail-intro h1 {
+  font-size: clamp(1.45rem, 6.4vw, 3.65rem);
+  white-space: nowrap;
 }
+
+.cover h1 { font-size: clamp(2.7rem, 7vw, 6.2rem); }
 
 .cover h1 em { color: #ffd08a; font-style: normal; }
 
@@ -320,6 +318,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   grid-area: 1 / 1;
   --pocket-top: 27%;
   --stationery-grain: url('./papel-envejecido.jpg');
+  --envelope-art: url('./sobre-violeta.webp');
   position: relative;
   isolation: isolate;
   width: min(100%, 670px);
@@ -335,12 +334,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-back {
-  border: 2px solid #d2a970bc;
-  border-radius: 12px;
+  border: 1px solid #a784a0c0;
+  border-radius: 9px 12px 10px 8px;
   background:
-    linear-gradient(145deg, #805894e6, #4c2b64eb 66%, #3a2253),
-    var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 3px #3b234e9c, inset 0 0 25px #2c17396b;
+    linear-gradient(145deg, #5c34732b, #33224760),
+    var(--envelope-art) center / 113% auto no-repeat #65456f;
+  box-shadow: inset 0 0 20px #25123064;
 }
 
 .mail-front {
@@ -354,15 +353,13 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 .mail-front::before {
   content: '';
   position: absolute;
-  inset: 2px;
-  border-radius: 5px;
+  inset: 1px;
+  border-radius: 5px 10px 7px 6px;
   clip-path: var(--fold-shape);
   background:
-    linear-gradient(148deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) left bottom / 53% 100% no-repeat,
-    linear-gradient(212deg, transparent 48.8%, #e5bc826e 49.6%, #4b2c647e 50.8%, transparent 52%) right bottom / 53% 100% no-repeat,
-    linear-gradient(115deg, #795393d9, #563478ed),
-    var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #dfb5818c, inset 0 -13px 23px #35214761;
+    linear-gradient(115deg, #5c34731f, #442d5138),
+    var(--envelope-art) center 91% / 104% auto no-repeat #67416f;
+  box-shadow: inset 0 0 0 1px #c6a69266, inset 0 -8px 18px #32213960;
 }
 
 .mail-flap {
@@ -372,9 +369,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 100% 8%, 53% 98%, 47% 98%, 0 8%);
   background:
-    linear-gradient(152deg, #9c70a1dc, #6a4488ed 74%, #5d3d78),
-    var(--stationery-grain) center / cover;
-  box-shadow: inset 0 0 0 1px #e2bc8aa1;
+    linear-gradient(152deg, #9c70a152, #50306266),
+    var(--envelope-art) center 15% / 100% auto no-repeat #6b4c79;
+  box-shadow: inset 0 0 0 1px #c6a69266;
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
 }
 
@@ -385,18 +382,16 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   align-self: start;
   display: grid;
   gap: 8px;
-  max-width: 38ch;
+  justify-items: center;
+  width: min(100%, 690px);
   padding-inline: 4px;
   color: #fff4e6;
   text-shadow: 0 2px 5px #1e102e, 0 1px 17px #2d163b;
 }
 
 .mail-intro h1 {
-  font-family: var(--title-font);
-  font-size: clamp(1.7rem, 5.5vw, 3.4rem);
-  font-style: normal;
-  letter-spacing: 0;
-  line-height: 1;
+  font-size: clamp(1.45rem, 6.4vw, 3.65rem);
+  white-space: nowrap;
 }
 
 .mail-intro p {
@@ -418,7 +413,7 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   position: absolute;
   z-index: 5;
   inset: 0;
-  background: url('./sobre-violeta.webp') center / contain no-repeat;
+  background: var(--envelope-art) center / contain no-repeat;
   filter: drop-shadow(0 9px 12px #1b10296b);
   pointer-events: none;
   transition: opacity .26s ease-out;
