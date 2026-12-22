@@ -451,12 +451,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 }
 
 .mail-scene:not(.mail-open) .mail-bird {
-  --bird-edge: clamp(1px, .2vw, 1.5px);
+  --bird-edge: clamp(2.5px, .4vw, 4px);
   filter:
-    drop-shadow(var(--bird-edge) 0 #8a817d)
-    drop-shadow(calc(-1 * var(--bird-edge)) 0 #8a817d)
-    drop-shadow(0 calc(-1 * var(--bird-edge)) #a89d93)
-    drop-shadow(0 var(--bird-edge) #655b59)
+    drop-shadow(var(--bird-edge) 0 #6b4c79)
+    drop-shadow(calc(-1 * var(--bird-edge)) 0 #6b4c79)
+    drop-shadow(0 calc(-1 * var(--bird-edge)) #9c70a1)
+    drop-shadow(0 var(--bird-edge) #503062)
     drop-shadow(0 4px 7px #47223469);
 }
 
