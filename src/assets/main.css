@@ -368,9 +368,10 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 
 .mail-back {
   background:
-    repeating-linear-gradient(122deg, #fff2d60a 0 1px, transparent 1px 4px),
-    linear-gradient(135deg, #c58577, #9a514f 62%, #713e44);
-  box-shadow: inset 0 0 0 1px #f1bca986, inset 0 0 26px #63313b68;
+    url('./papel-envejecido.jpg') center / cover,
+    linear-gradient(135deg, #a96068, #7f3e50 62%, #542c3a);
+  background-blend-mode: multiply;
+  box-shadow: inset 0 0 0 1px #dc9e8b91, inset 0 0 26px #50273b7d;
 }
 
 .mail-front {
@@ -378,11 +379,11 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   pointer-events: none;
   clip-path: polygon(0 17%, 50% 65%, 100% 17%, 100% 100%, 0 100%);
   background:
-    linear-gradient(148deg, transparent 49%, #61343b6b 50%, transparent 51%) left bottom / 50% 79% no-repeat,
-    linear-gradient(212deg, transparent 49%, #61343b6b 50%, transparent 51%) right bottom / 50% 79% no-repeat,
-    repeating-linear-gradient(115deg, #ffe8cd0a 0 1px, transparent 1px 5px),
-    linear-gradient(150deg, #b97068, #824650);
-  box-shadow: inset 0 0 0 1px #ffdbbd70, inset 0 -10px 22px #57313b41;
+    linear-gradient(148deg, transparent 49%, #593041a0 50%, transparent 51%) left bottom / 50% 79% no-repeat,
+    linear-gradient(212deg, transparent 49%, #593041a0 50%, transparent 51%) right bottom / 50% 79% no-repeat,
+    linear-gradient(145deg, #a9636fbb, #733d50e0),
+    url('./papel-envejecido.jpg') center / cover;
+  box-shadow: inset 0 0 0 1px #e0a58e80, inset 0 -10px 22px #4a243c56;
 }
 
 .mail-flap {
@@ -392,9 +393,9 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform-origin: top center;
   clip-path: polygon(0 0, 100% 0, 100% 8%, 53% 98%, 47% 98%, 0 8%);
   background:
-    repeating-linear-gradient(117deg, #fff1cf0e 0 1px, transparent 1px 4px),
-    linear-gradient(152deg, #d69b83, #ad6559 62%, #884850);
-  box-shadow: inset 0 0 0 1px #ffd5b37d;
+    linear-gradient(150deg, #b97979ae, #854557e5),
+    url('./papel-envejecido.jpg') center / cover;
+  box-shadow: inset 0 0 0 1px #e6ad967d;
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
 }
 
@@ -420,8 +421,8 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transform: translate(-50%, -50%);
   border: 3px double #fcbba991;
   border-radius: 48% 52% 49% 51%;
-  background: radial-gradient(circle at 30% 24%, #ab5555, #713237 77%);
-  box-shadow: 0 7px 15px #44232e91, inset 0 0 0 2px #b7655938;
+  background: radial-gradient(circle at 30% 24%, #aa4f57, #652c42 77%);
+  box-shadow: 0 7px 15px #44232e91, inset 0 0 0 2px #c07d6e48;
   color: #fff5e5;
   transition: transform .34s ease-in, opacity .24s .1s;
 }
@@ -495,11 +496,12 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   min-height: 0;
   padding: clamp(17px, 3.3vw, 32px) clamp(13px, 4.5vw, 46px) clamp(82px, 16svh, 120px);
   border: 1px solid #d5b28d;
-  border-radius: 8px 7px 11px 5px;
+  border-radius: 9px 7px 11px 5px;
+  clip-path: polygon(0.2% 2.1%, 1.8% 0.6%, 9% 0.9%, 17% 0.2%, 29% 0.7%, 42% 0.1%, 55% 0.9%, 70% 0.3%, 83% 0.8%, 95% 0.2%, 99% 1.1%, 99.7% 4%, 99.2% 15%, 99.8% 30%, 99.4% 50%, 100% 67%, 99.5% 98%, 95% 100%, 2% 99%, 0 96%, 0.6% 69%, 0.1% 47%, 0.5% 26%);
   color: #432e25;
   background:
-    radial-gradient(ellipse at 20% 2%, #fffdf3, transparent 70%),
-    repeating-linear-gradient(130deg, #b58a4a0c 0 1px, transparent 1px 5px),
+    radial-gradient(ellipse at 50% 43%, #fff8e5c9, #fff1d470 82%, #a26c3752),
+    url('./papel-envejecido.jpg') center / cover,
     linear-gradient(139deg, #fff5df, #f0d9b7);
   box-shadow: inset 0 0 24px #b983552e, 0 6px 15px #65313d67;
   animation: letter-rise .65s .32s cubic-bezier(.18, .66, .24, 1) both;
@@ -510,15 +512,44 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   position: absolute;
   pointer-events: none;
   inset: 6px;
-  border: 1px solid #b7855e6f;
+  border: 1px dashed #a274527c;
   border-radius: 5px;
+}
+
+.letter-postmark {
+  position: absolute;
+  z-index: 1;
+  top: clamp(9px, 2vw, 17px);
+  right: clamp(14px, 3.8vw, 30px);
+  display: grid;
+  place-items: center;
+  width: clamp(29px, 5vw, 44px);
+  aspect-ratio: 1;
+  transform: rotate(-12deg);
+  border: 2px double currentColor;
+  border-radius: 50%;
+  color: #975248b0;
+  font-size: clamp(.9rem, 2.2vw, 1.38rem);
+  pointer-events: none;
+}
+
+.letter-postmark::before {
+  content: '';
+  position: absolute;
+  top: 26%;
+  right: 100%;
+  width: 75%;
+  height: 56%;
+  background: repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px 5px);
+  transform: skewY(-9deg);
+  opacity: .75;
 }
 
 .letter-reading {
   position: relative;
   flex: 1 1 auto;
   min-height: 0;
-  padding: 4px clamp(6px, 1.8vw, 16px) 8px;
+  padding: clamp(19px, 4vw, 27px) clamp(6px, 1.8vw, 16px) 8px;
   overflow-y: auto;
   scrollbar-color: #a97660 #ead3b4;
   scrollbar-width: thin;
