@@ -385,11 +385,10 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
   transition: transform .54s .07s cubic-bezier(.46, .06, .32, 1), z-index 0s .27s;
 }
 
-.quiz[data-screen='reveal'] { align-self: start; }
-
 .mail-scene:not(.mail-open) {
   gap: clamp(20px, 3.5vh, 34px);
   padding-top: 0;
+  padding-bottom: 24px;
 }
 
 .mail-intro {
@@ -717,9 +716,6 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #b66e48, #f9d9b
 @media (max-width: 520px) and (orientation: portrait) {
   .cover { --cover-copy-width: min(100%, clamp(210px, 56vw, 250px)); }
   .cover .intro, .cover .primary { width: var(--cover-copy-width); }
-
-  .quiz[data-screen='reveal'] { align-self: center; }
-  .mail-scene:not(.mail-open) { padding-bottom: 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
